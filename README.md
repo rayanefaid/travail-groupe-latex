@@ -6,7 +6,7 @@ répartition de fichier rapport: part_nom : chacun travaille sur son partie dans
                                 bibliographie_annexes: pour mouad "a traiter dans un fichier indépendant "
                                 conclusion : pour mouad "a traiter dans un fichier indépendant "
 répartition de dossier présentations : On garde la meme repartition avec un petit changement "la conclusion doit etre traité par yahya " 
-bnisba l fichier "bibiographie " li indépendant rah li mklf bl creation de bibliographie howa ghadi yakhod les sources mn tma w ay wahd khdm b chi source yhto tma 
+a propos le fichier "bibiographie " qui n'existe pas dans les dossier "rapports+présenations " chacun de nous doit heberge ces sources dans ce fichier afin de faciliter la tache de la crééation de bibliographie "c'est la tache qui doit etre realisée par MOUAD"
 
 
  ***remarques***: -il faut garder les meme idée du rapports et les reduire dans la présentations
