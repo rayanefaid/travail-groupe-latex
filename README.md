@@ -5,3 +5,7 @@ répartition de fichier rapport: part_nom : chacun travaille sur son partie dans
                                 page_garde_sommaires: pour yahya "a traiter dans un fichier indépendant"
                                 bibliographie_annexes: pour mouad "a traiter dans un fichier indépendant "
                                 conclusion : pour mouad "a traiter dans un fichier indépendant "
+répartition de dossier présentations : On garde la meme repartition avec un petit changement "la conclusion doit etre traité par yahya " 
+
+ ***remarques***: -il faut garder les meme idée du rapports et les reduire dans la présentations
+                  -a propos de theme de travaille et pour assurer la cohérence de notre travaille On discute ce sujets sur un meet  
