@@ -4,3 +4,17 @@ bibliographie de saad ::
 2. Zhao et al. (2023) : propose une étude générale sur les LLM, leur évolution, leurs architectures et leurs capacités. 
    Doi
 3. Kumar (2024) : présente une synthèse des LLM, de leurs fondements techniques, de leurs applications et de leurs limites
+
+
+
+bibliographie de anas ::
+1. Brown et al. (2020), « Language Models are Few-Shot Learners » — capacités et tâches des modèles : questions-réponses et traduction.
+2. Liang et al. (2022), « Holistic Evaluation of Language Models (HELM) » — évaluation avec plusieurs critères : présentation de HELM et métriques.
+3. Ji et al. (2023), « Survey of Hallucination in Natural Language Generation » — définition des hallucinations et métriques d’évaluation.
+4. Srivastava et al. (2022), « Beyond the Imitation Game (BIG-bench) » — objectifs et tests d’évaluation.
+5. Zheng et al. (2023), « Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena » — limites de l’évaluation automatique par un modèle.
+6. Wei et al. (2022), « Chain-of-Thought Prompting Elicits Reasoning in Large Language Models » — prompts et raisonnement.
+7. Ouyang et al. (2022), « Training Language Models to Follow Instructions with Human Feedback » — méthode d’ajustement du modèle.
+8. NIST (2024), « Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile » — liens directs vers les passages pertinents : hallucinations, p. 9, données d’entraînement, p. 29, validation, p. 34, biais et données, p. 40, suivi après déploiement, p. 47.
+9. Lewis et al. (2020), « Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks » — récupération d’informations externes.
+10. Dao et al. (2022), « FlashAttention » — méthode d’attention efficace et résultats sur la vitesse.
