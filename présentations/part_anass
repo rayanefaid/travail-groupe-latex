@@ -1,1 +1,409 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage{array}
+\usepackage{colortbl}
 
+\usetikzlibrary{
+	arrows.meta,
+	positioning,
+	shapes.geometric,
+	fit,
+	calc
+}
+
+\definecolor{Marine}{HTML}{172554}
+\definecolor{Violet}{HTML}{6D5BD0}
+\definecolor{Gris}{HTML}{DCE3EF}
+\definecolor{Fond}{HTML}{F8FAFC}
+\definecolor{Texte}{HTML}{26334D}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{footline}{
+	\hfill
+	\color{Marine}\insertframenumber
+	\hspace{0.4cm}\vspace{0.25cm}
+}
+
+\setbeamercolor{normal text}{fg=Texte,bg=Fond}
+\setbeamercolor{frametitle}{fg=Marine,bg=Fond}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+
+\setbeamercolor{structure}{fg=Violet}
+\setbeamertemplate{itemize item}
+{\color{Violet}\small$\blacktriangleright$}
+
+\setbeamercolor{block title}{fg=white,bg=Marine}
+\setbeamercolor{block body}{fg=Texte,bg=Gris}
+
+\newcommand{\motcle}[1]{\textcolor{Violet}{\textbf{#1}}}
+
+\tikzset{
+	bloc/.style={
+		rectangle,
+		rounded corners=3pt,
+		draw=Violet,
+		fill=white,
+		thick,
+		minimum height=0.9cm,
+		text width=2.2cm,
+		align=center,
+		font=\small
+	},
+	fleche/.style={
+		-{Latex[length=2.5mm]},
+		thick,
+		color=Violet
+	},
+	etape/.style={
+		circle,
+		fill=Violet,
+		text=white,
+		minimum size=7mm,
+		font=\bfseries
+	}
+}
+
+\begin{document}
+	
+	\begin{frame}{Les critères d'évaluation des LLM}
+		
+		\centering
+		\vspace{0.25cm}
+		
+		\begin{tikzpicture}
+			
+			\node[
+			circle,
+			draw=Marine,
+			fill=Marine,
+			text=white,
+			minimum size=2.1cm,
+			align=center,
+			font=\bfseries
+			] (centre) at (0,0) {
+				Évaluation\\des LLM
+			};
+			
+			\node[bloc, text width=2.7cm] (a) at (-4,1.35) {
+				\textbf{Précision}\\
+				Exactitude des réponses
+			};
+			
+			\node[bloc, text width=2.7cm] (b) at (4,1.35) {
+				\textbf{Cohérence}\\
+				Logique du contenu
+			};
+			
+			\node[bloc, text width=2.7cm] (c) at (-4,-1.35) {
+				\textbf{Pertinence}\\
+				Adaptation au contexte
+			};
+			
+			\node[bloc, text width=2.7cm] (d) at (4,-1.35) {
+				\textbf{Rapidité}\\
+				Temps de réponse
+			};
+			
+			\draw[fleche] (a.east) -- (centre.north west);
+			\draw[fleche] (b.west) -- (centre.north east);
+			\draw[fleche] (c.east) -- (centre.south west);
+			\draw[fleche] (d.west) -- (centre.south east);
+			
+		\end{tikzpicture}
+		
+		\vspace{0.35cm}
+		
+		\begin{block}{Objectif de l'évaluation}
+			Mesurer la qualité des réponses produites par les modèles
+			selon plusieurs critères complémentaires.
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}{Les méthodes d'évaluation des performances}
+		
+		\centering
+		\vspace{0.2cm}
+		
+		\begin{tikzpicture}
+			
+			\node[
+			bloc,
+			text width=4cm,
+			fill=Marine,
+			draw=Marine,
+			text=white
+			] (donnees) at (0,1.8) {
+				\textbf{Jeux de données et scénarios de test}
+			};
+			
+			\node[bloc, text width=2.5cm] (humain) at (-4.2,0) {
+				\textbf{Évaluation humaine}\\
+				Jugement des experts
+			};
+			
+			\node[bloc, text width=2.5cm] (auto) at (0,0) {
+				\textbf{Évaluation automatique}\\
+				Métriques et scores
+			};
+			
+			\node[bloc, text width=2.5cm] (comparaison) at (4.2,0) {
+				\textbf{Comparaison}\\
+				Référence et résultats
+			};
+			
+			\node[
+			bloc,
+			text width=4cm,
+			fill=Marine,
+			draw=Marine,
+			text=white
+			] (analyse) at (0,-1.9) {
+				\textbf{Analyse et interprétation des résultats}
+			};
+			
+			\draw[fleche] (donnees.south) -- (humain.north);
+			\draw[fleche] (donnees.south) -- (auto.north);
+			\draw[fleche] (donnees.south) -- (comparaison.north);
+			
+			\draw[fleche] (humain.south) -- (analyse.west);
+			\draw[fleche] (auto.south) -- (analyse.north);
+			\draw[fleche] (comparaison.south) -- (analyse.east);
+			
+		\end{tikzpicture}
+		
+		\vspace{0.25cm}
+		
+		\begin{block}{Principe}
+			Combiner plusieurs méthodes permet d'obtenir une évaluation
+			plus complète, objective et fiable des performances.
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}{Les stratégies d'optimisation des LLM}
+		
+		\centering
+		\vspace{0.3cm}
+		
+		\begin{tikzpicture}
+			
+			\node[bloc, text width=2.8cm, minimum height=1.5cm]
+			(p1) at (-3.7,0.4) {
+				\textbf{\textcolor{Marine}{Prompt Engineering}}\\[0.15cm]
+				Amélioration des instructions
+				et des requêtes
+			};
+			
+			\node[bloc, text width=2.8cm, minimum height=1.5cm]
+			(p2) at (0,0.4) {
+				\textbf{\textcolor{Marine}{Fine-tuning}}\\[0.15cm]
+				Adaptation du modèle
+				à des tâches spécifiques
+			};
+			
+			\node[bloc, text width=2.8cm, minimum height=1.5cm]
+			(p3) at (3.7,0.4) {
+				\textbf{\textcolor{Marine}{Données de qualité}}\\[0.15cm]
+				Nettoyage et enrichissement
+				des données
+			};
+			
+			\draw[fleche] (p1.east) -- (p2.west);
+			\draw[fleche] (p2.east) -- (p3.west);
+			
+			\node[
+			rectangle,
+			rounded corners=5pt,
+			fill=Marine,
+			text=white,
+			minimum width=8.7cm,
+			minimum height=0.7cm,
+			align=center,
+			font=\small\bfseries
+			] at (0,-1.1) {
+				Objectif : améliorer la qualité, la précision et l'efficacité des LLM
+			};
+			
+		\end{tikzpicture}
+		
+		\vspace{0.25cm}
+		
+		\begin{itemize}
+			\item Réduire les erreurs et les réponses imprécises.
+			\item Adapter le modèle aux besoins des utilisateurs.
+			\item Optimiser l'utilisation des ressources informatiques.
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}{La validation des résultats après l'optimisation}
+		
+		\centering
+		\vspace{0.25cm}
+		
+		{\small
+			\renewcommand{\arraystretch}{1.65}
+			
+			\begin{tabular}{
+					|>{\centering\arraybackslash}m{3cm}
+					|>{\centering\arraybackslash}m{3.5cm}
+					|>{\centering\arraybackslash}m{3.5cm}|
+				}
+				
+				\hline
+				\rowcolor{Marine}
+				\color{white}\textbf{Critères}
+				&
+				\color{white}\textbf{Avant optimisation}
+				&
+				\color{white}\textbf{Après optimisation}
+				\\
+				\hline
+				
+				Précision & Réponses parfois imprécises & Réponses plus exactes\\
+				\hline
+				
+				Cohérence & Incohérences possibles & Meilleure cohérence\\
+				\hline
+				
+				Pertinence & Adaptation limitée & Réponses mieux adaptées\\
+				\hline
+				
+			\end{tabular}
+		}
+		
+		\vspace{0.4cm}
+		
+		\begin{block}{Validation des résultats}
+			\begin{itemize}
+				\item Comparer les performances avant et après optimisation.
+				\item Vérifier la stabilité et la qualité des réponses.
+				\item Confirmer que les améliorations sont mesurables.
+			\end{itemize}
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}{Suivi des performances et détection des anomalies}
+		
+		\centering
+		\vspace{0.35cm}
+		
+		\begin{tikzpicture}
+			
+			\node[bloc, text width=2.5cm, minimum height=1.25cm]
+			(a) at (-4.5,0) {
+				\textbf{Collecte}\\
+				Mesure des indicateurs
+			};
+			
+			\node[bloc, text width=2.5cm, minimum height=1.25cm]
+			(b) at (-1.5,0) {
+				\textbf{Surveillance}\\
+				Suivi des performances
+			};
+			
+			\node[bloc, text width=2.5cm, minimum height=1.25cm]
+			(c) at (1.5,0) {
+				\textbf{Détection}\\
+				Identification des anomalies
+			};
+			
+			\node[bloc, text width=2.5cm, minimum height=1.25cm]
+			(d) at (4.5,0) {
+				\textbf{Correction}\\
+				Ajustement du modèle
+			};
+			
+			\draw[fleche] (a.east) -- (b.west);
+			\draw[fleche] (b.east) -- (c.west);
+			\draw[fleche] (c.east) -- (d.west);
+			
+			% Flèche de retour placée plus bas
+			\draw[fleche] (d.south) -- (4.5,-1.15)
+			-- (-4.5,-1.15) -- (a.south);
+			
+			\node[
+			font=\small\bfseries,
+			text=Marine
+			] at (0,-1.65) {
+				Un processus continu de contrôle et d'amélioration
+			};
+			
+		\end{tikzpicture}
+		
+		\vspace{0.25cm}
+		
+		\begin{block}{Indicateurs essentiels}
+			Précision, temps de réponse, stabilité et qualité des résultats.
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}{Perspectives d'amélioration et évolutions technologiques}
+		
+		\centering
+		\vspace{0.25cm}
+		
+		\begin{tikzpicture}
+			
+			\draw[thick,color=Gris] (-4.5,0) -- (4.5,0);
+			
+			\node[bloc, text width=2.55cm, minimum height=2.15cm]
+			(p1) at (-3.5,0.55) {
+				\textbf{\textcolor{Marine}{Performance}}\\[0.2cm]
+				Amélioration de la précision\\
+				Réduction des erreurs
+			};
+			
+			\node[bloc, text width=2.55cm, minimum height=2.15cm]
+			(p2) at (0,0.55) {
+				\textbf{\textcolor{Marine}{Fiabilité}}\\[0.2cm]
+				Renforcement de la sécurité\\
+				Meilleure cohérence
+			};
+			
+			\node[bloc, text width=2.55cm, minimum height=2.15cm]
+			(p3) at (3.5,0.55) {
+				\textbf{\textcolor{Marine}{Innovation}}\\[0.2cm]
+				Nouvelles architectures\\
+				Optimisation des ressources
+			};
+			
+			\draw[fleche] (p1.east) -- (p2.west);
+			\draw[fleche] (p2.east) -- (p3.west);
+			
+			\node[
+			rectangle,
+			rounded corners=4pt,
+			fill=Marine,
+			text=white,
+			minimum width=8.5cm,
+			minimum height=0.65cm,
+			font=\small\bfseries,
+			align=center
+			] at (0,-1.25) {
+				Vers une amélioration continue des capacités des LLM
+			};
+			
+		\end{tikzpicture}
+		
+		\vspace{0.15cm}
+		
+		\begin{block}{Objectif}
+			Faire évoluer les LLM pour répondre aux besoins futurs
+			tout en améliorant leur qualité et leur efficacité.
+		\end{block}
+		
+	\end{frame}
+	
+\end{document}
