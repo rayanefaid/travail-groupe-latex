@@ -1,1 +1,315 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{csquotes}
+\geometry{
+	a4paper,
+	left=2.7cm,
+	right=2.7cm,
+	top=2.5cm,
+	bottom=2.5cm
+}
 
+\onehalfspacing
+\setlength{\parindent}{0.7cm}
+\setlength{\parskip}{5pt}
+\definecolor{BleuPrincipal}{RGB}{20,65,115}
+\definecolor{BleuSecondaire}{RGB}{40,95,150}
+\definecolor{NoirTexte}{RGB}{25,25,25}
+\color{NoirTexte}
+
+\titleformat{\section}
+{\color{BleuPrincipal}\normalfont\Large\bfseries}
+{\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+{\color{BleuSecondaire}\normalfont\large\bfseries}
+{\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+{\color{BleuSecondaire}\normalfont\normalsize\bfseries}
+{\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titlespacing*{\subsection}{0pt}{15pt}{7pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+
+\fancyhead[R]{\small\textcolor{BleuPrincipal}
+	{Large Language Models}}
+
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=BleuPrincipal,
+	citecolor=BleuSecondaire,
+	urlcolor=BleuSecondaire,
+	pdftitle={Étude générale des Large Language Models},
+	pdfauthor={Rapport scientifique}
+}
+\begin{document}
+	
+	\begin{center}
+		{\Large\bfseries\color{BleuPrincipal}
+			Chapitre 4 : Évaluation et optimisation des performances des LLM}
+	\end{center}
+	
+	\section*{Introduction générale}
+	
+	Les grands modèles de langage, désignés par l'expression anglaise
+	\textit{Large Language Models} (LLM), occupent une place importante
+	dans le développement de l'intelligence artificielle. Leur capacité
+	à traiter le langage naturel, à interpréter des instructions et à
+	produire des textes adaptés à différents contextes favorise leur
+	utilisation dans les études, la recherche et le travail. Ils peuvent
+	notamment aider à résumer un document, expliquer une notion,
+	rédiger un texte ou traiter une question technique.
+	
+	Toutefois, la fluidité d'une réponse ne garantit pas son exactitude.
+	Un modèle peut produire un texte bien organisé tout en présentant
+	une information incomplète ou incorrecte. Il peut aussi mal
+	interpréter une consigne, négliger une partie du contexte ou fournir
+	un contenu qui ne répond pas directement au besoin exprimé. Il est
+	donc nécessaire d'évaluer ses résultats à partir de critères précis,
+	plutôt que de se limiter à leur qualité rédactionnelle.
+	
+	L'évaluation porte notamment sur la précision, la pertinence,
+	la cohérence, la clarté et la fiabilité des réponses. Ces dimensions
+	sont complémentaires : une réponse peut être exacte mais difficile
+	à comprendre, claire mais incomplète, ou pertinente sans être
+	suffisamment vérifiée. Les critères retenus doivent ainsi dépendre
+	de la tâche étudiée et du public visé. Une démarche rigoureuse
+	définit les objectifs du test, utilise des consignes claires et
+	examine les résultats dans des conditions comparables.
+	
+	L'analyse permet également d'identifier les facteurs qui influencent
+	les performances, tels que la formulation de la question, le
+	contexte fourni et la qualité des données. Lorsque des insuffisances
+	sont repérées, plusieurs stratégies peuvent être envisagées :
+	améliorer les instructions, adapter le modèle à un domaine
+	particulier ou travailler sur les données utilisées. Ce chapitre
+	présente les critères d'évaluation, les méthodes de mesure et les
+	principales stratégies d'optimisation. Il montre que l'amélioration
+	des LLM repose sur une démarche continue associant analyse,
+	vérification et adaptation.
+	
+	\newpage
+	
+	\section{Les critères d'évaluation des LLM}
+	
+	L'évaluation d'un grand modèle de langage repose sur plusieurs
+	critères complémentaires. Aucun indicateur unique ne suffit à
+	décrire toutes les qualités d'une réponse : un texte peut être
+	bien rédigé, mais contenir une erreur ; il peut être exact,
+	mais difficile à comprendre. Il faut donc examiner plusieurs
+	dimensions et les adapter à l'objectif de l'utilisation.
+	
+	\subsection{La précision et la pertinence des réponses}
+	
+	La précision désigne le degré d'exactitude des informations
+	fournies. Une réponse précise respecte les faits connus, les
+	données du contexte et les contraintes de la question. Sa
+	vérification peut nécessiter une comparaison avec des documents
+	de référence ou des données validées.
+	
+	La pertinence correspond à l'adéquation entre la réponse et
+	la demande : le modèle doit traiter le sujet principal, respecter
+	les consignes et éviter les développements inutiles. Une réponse
+	peut être exacte tout en étant peu pertinente si elle ne répond
+	pas réellement à la question.
+	
+	\subsection{La cohérence et la clarté du contenu généré}
+	
+	La cohérence concerne l'organisation logique des informations.
+	Les idées doivent s'enchaîner sans contradiction et contribuer
+	au même objectif. La clarté désigne la facilité avec laquelle
+	le lecteur comprend le message. Elle dépend du vocabulaire,
+	de la construction des phrases et de l'organisation des paragraphes.
+	
+	Le niveau de langage doit être adapté au destinataire : une
+	explication destinée à un débutant doit définir les termes
+	techniques, tandis qu'un texte spécialisé peut employer un
+	vocabulaire plus précis.
+	
+	\subsection{La fiabilité et la qualité des informations}
+	
+	La fiabilité renvoie au degré de confiance que l'on peut accorder
+	aux informations produites. Certains LLM peuvent générer des
+	affirmations fausses ou inventer des références tout en adoptant
+	un ton assuré : ce phénomène est appelé \textit{hallucination}.
+	
+	Pour apprécier la fiabilité, il faut vérifier les affirmations
+	importantes à l'aide de sources reconnues, contrôler les chiffres
+	et les dates et repérer les passages insuffisamment justifiés.
+	Le modèle ne doit donc pas être considéré automatiquement comme
+	une source de vérité ; ses réponses nécessitent un examen
+	critique adapté au contexte.
+	
+	\newpage
+	
+	\section{Les méthodes d'évaluation des performances}
+	
+	Après avoir défini les critères de qualité, il faut disposer
+	de méthodes permettant de les examiner de manière organisée.
+	L'évaluation peut s'appuyer sur des tests standardisés, sur
+	l'analyse humaine ou sur des outils automatiques. Chaque
+	approche apporte des informations différentes ; leur combinaison
+	permet une appréciation plus équilibrée.
+	
+	\subsection{Les tests et les benchmarks}
+	
+	Un test consiste à soumettre au modèle une tâche afin d'observer
+	sa capacité à produire le résultat attendu. Les questions peuvent
+	porter sur la compréhension, le résumé, la traduction, le
+	raisonnement ou la résolution d'un problème.
+	
+	Les \textit{benchmarks} regroupent des tests organisés selon
+	des objectifs et des règles communes. Ils permettent de comparer
+	plusieurs modèles sur une même base et d'identifier leurs points
+	forts et leurs faiblesses. Cependant, un benchmark ne représente
+	pas toutes les situations réelles : il est utile de le compléter
+	par des exemples proches des usages visés.
+	
+	\subsection{L'évaluation humaine et automatique}
+	
+	L'évaluation humaine consiste à faire examiner les réponses
+	par une ou plusieurs personnes, qui jugent leur exactitude,
+	leur clarté et leur pertinence. Une grille commune peut préciser
+	les critères et les niveaux de notation afin de rendre les
+	appréciations plus régulières.
+	
+	L'évaluation automatique utilise des programmes et des
+	indicateurs pour analyser rapidement un grand nombre de réponses.
+	Elle assure une certaine régularité, mais un score ne traduit
+	pas toujours le sens réel d'un texte.
+	
+	Les deux approches sont donc complémentaires : l'une apporte
+	une appréciation contextualisée, l'autre facilite le traitement
+	systématique des résultats.
+	
+	\subsection{L'analyse des erreurs et des résultats}
+	
+	L'analyse des erreurs cherche à comprendre pourquoi un modèle
+	ne fournit pas le résultat attendu. Les difficultés peuvent
+	prendre la forme d'une erreur factuelle, d'une contradiction,
+	d'une mauvaise interprétation, d'une omission ou d'une réponse
+	hors sujet.
+	
+	Les classer par catégorie permet de repérer les problèmes
+	récurrents. Il faut aussi tenir compte de leur gravité : une
+	imprécision mineure n'a pas le même impact qu'une information
+	fausse dans un contexte exigeant une grande exactitude.
+	
+	Les résultats peuvent être présentés dans un tableau indiquant
+	la tâche, le critère, l'erreur et un commentaire. Les conclusions
+	doivent enfin rester proportionnelles au nombre et à la nature
+	des tests réalisés.
+	
+	
+	\section{Les stratégies d'optimisation des LLM}
+	
+	L'optimisation regroupe les méthodes qui cherchent à améliorer
+	les réponses d'un modèle ou à mieux l'adapter à une tâche.
+	Elle peut agir sur les instructions, sur le modèle lui-même
+	ou sur les données utilisées. Le choix d'une stratégie doit
+	partir du problème observé : une consigne mieux structurée
+	peut parfois suffire, sans modifier le modèle.
+	
+	\subsection{L'amélioration des prompts (Prompt Engineering)}
+	
+	Le \textit{Prompt Engineering} consiste à concevoir des
+	instructions claires pour guider le modèle. Le prompt précise
+	la tâche, le contexte, le format attendu et les contraintes
+	éventuelles.
+	
+	Une demande efficace indique l'action souhaitée, par exemple
+	expliquer, résumer ou comparer, et fournit les informations
+	nécessaires. Pour une tâche complexe, il est utile de séparer
+	le travail en étapes.
+	
+	L'amélioration repose sur des essais successifs : l'utilisateur
+	observe la réponse, repère les éléments manquants et ajuste
+	sa consigne. Cette méthode peut améliorer la pertinence,
+	mais ne garantit pas l'exactitude des informations.
+	
+	\subsection{L'ajustement des modèles (Fine-tuning)}
+	
+	Le \textit{Fine-tuning}, ou ajustement fin, consiste à poursuivre
+	l'entraînement d'un modèle préexistant avec des données
+	sélectionnées pour une tâche ou un domaine particulier.
+	Il permet notamment d'adapter le vocabulaire ou le format
+	des réponses à des besoins spécialisés.
+	
+	La qualité des données est essentielle : elles doivent être
+	pertinentes, variées et vérifiées. Il faut séparer les exemples
+	d'entraînement de ceux qui servent à l'évaluation afin de
+	vérifier les progrès sur des cas nouveaux.
+	
+	Cette méthode demande généralement davantage de ressources
+	techniques qu'une amélioration de prompt et doit être choisie
+	en fonction du besoin réel.
+	
+	\subsection{L'amélioration de la qualité des données d'entraînement}
+	
+	Les données influencent les régularités apprises par le modèle
+	et les réponses qu'il peut produire. Leur quantité ne garantit
+	pas leur qualité : des contenus peu fiables, répétitifs ou
+	déséquilibrés peuvent introduire des erreurs et renforcer
+	certains biais.
+	
+	L'amélioration commence par la sélection de sources pertinentes,
+	puis par le repérage des doublons, des erreurs de format et
+	des éléments incomplets. La diversité des exemples est également
+	importante pour éviter un apprentissage trop limité.
+	
+	Après toute modification, une nouvelle évaluation doit vérifier
+	que les résultats se sont réellement améliorés.
+	
+
+	
+	\section{Validation et amélioration continue des performances des LLM}
+	
+	\subsection{La validation des résultats après l'optimisation}
+	
+	Après l'application des différentes stratégies d'optimisation, une étape de validation est indispensable afin de vérifier leur efficacité et de mesurer les améliorations obtenues. Cette phase consiste à comparer les performances du modèle avant et après l'optimisation, en utilisant les mêmes critères et des conditions de test similaires. Elle permet notamment d'évaluer l'évolution de la précision, de la cohérence, de la pertinence et de la qualité des réponses générées.
+	
+	La validation repose sur l'utilisation de jeux de données de test et de différents scénarios permettant d'examiner le comportement du modèle dans plusieurs situations. Les résultats obtenus sont ensuite analysés afin d'identifier les points forts et les éventuelles limites de l'optimisation. Il est également important de vérifier que les améliorations apportées à une fonctionnalité ne provoquent pas une diminution de la qualité dans d'autres domaines.
+	
+	Ainsi, cette étape permet de confirmer que les modifications réalisées apportent une réelle valeur ajoutée. Elle constitue une garantie essentielle avant le déploiement du modèle dans un environnement réel.
+	
+	\subsection{Le suivi des performances et la détection des anomalies}
+	
+	Le suivi des performances représente une opération continue qui permet de contrôler le comportement d'un LLM après sa mise en service. En effet, les performances d'un modèle peuvent évoluer en fonction des nouvelles données, des changements dans les demandes des utilisateurs et des conditions d'utilisation. Il est donc nécessaire de surveiller régulièrement plusieurs indicateurs, tels que la précision des réponses, le temps de génération, la stabilité et la consommation des ressources informatiques.
+	
+	Par ailleurs, la détection des anomalies joue un rôle important dans le maintien de la fiabilité du modèle. Elle consiste à identifier les comportements inhabituels, les réponses incohérentes, les erreurs répétitives ou les variations inattendues des performances. Ces anomalies peuvent révéler un problème lié aux données, au fonctionnement du modèle ou à son environnement d'exécution.
+	
+	Pour assurer un suivi efficace, des mécanismes de contrôle et des évaluations périodiques peuvent être mis en place. Les informations collectées facilitent l'identification rapide des problèmes et permettent de prendre les mesures correctives nécessaires. De cette manière, le suivi continu contribue à préserver la qualité, la disponibilité et la fiabilité des LLM sur le long terme.
+	
+
+	\subsection{Les perspectives d'amélioration et les évolutions technologiques}
+	
+	Les Large Language Models connaissent une évolution rapide grâce aux progrès réalisés dans le domaine de l'intelligence artificielle. Les recherches actuelles visent principalement à améliorer leurs capacités de compréhension, leur précision, leur raisonnement et leur adaptation à différents contextes d'utilisation. Ces avancées ouvrent de nouvelles perspectives pour concevoir des modèles plus performants et plus fiables.
+	
+	Parmi les principales pistes d'amélioration figurent l'utilisation de données d'entraînement de meilleure qualité, le développement de nouvelles architectures, l'optimisation des mécanismes d'attention et l'intégration de techniques de récupération d'informations externes. Ces approches peuvent contribuer à réduire certaines erreurs, à enrichir les réponses générées et à améliorer l'exploitation des connaissances disponibles.
+	
+	En outre, les évolutions technologiques cherchent à rendre les modèles moins coûteux en ressources informatiques et plus rapides dans le traitement des requêtes. L'amélioration de la sécurité, la réduction des biais et le renforcement de la transparence constituent également des objectifs importants. À long terme, ces progrès devraient permettre de développer des LLM capables de répondre à des besoins de plus en plus variés, tout en garantissant un meilleur équilibre entre performance, fiabilité et efficacité.
+	
+\end{document}
