@@ -12,9 +12,28 @@ bibliographie de anas ::
 2. Liang et al. (2022), « Holistic Evaluation of Language Models (HELM) » — évaluation avec plusieurs critères : présentation de HELM et métriques.
 3. Ji et al. (2023), « Survey of Hallucination in Natural Language Generation » — définition des hallucinations et métriques d’évaluation.
 4. Srivastava et al. (2022), « Beyond the Imitation Game (BIG-bench) » — objectifs et tests d’évaluation.
-5. Zheng et al. (2023), « Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena » — limites de l’évaluation automatique par un modèle.
+5. Zheng et al. (2023), Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena » — limites de l’évaluation automatique par un modèle.
 6. Wei et al. (2022), « Chain-of-Thought Prompting Elicits Reasoning in Large Language Models » — prompts et raisonnement.
 7. Ouyang et al. (2022), « Training Language Models to Follow Instructions with Human Feedback » — méthode d’ajustement du modèle.
 8. NIST (2024), « Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile » — liens directs vers les passages pertinents : hallucinations, p. 9, données d’entraînement, p. 29, validation, p. 34, biais et données, p. 40, suivi après déploiement, p. 47.
 9. Lewis et al. (2020), « Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks » — récupération d’informations externes.
 10. Dao et al. (2022), « FlashAttention » — méthode d’attention efficace et résultats sur la vitesse.
+
+
+
+
+bibliographie de Yahya::
+1. UNESCO (2023). Guidance for Generative AI in Education and Research.
+https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research
+
+2. Noy, S. & Zhang, W. (2023). “Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence.” Science, 381(6654), 187–192.
+https://doi.org/10.1126/science.adh2586
+
+3. Doshi, A. R. & Hauser, O. P. (2024). “Generative AI Enhances Individual Creativity but Reduces the Collective Diversity of Novel Content.” Science Advances.
+https://doi.org/10.1126/sciadv.adn5290
+
+4. NIST (2024). Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile.
+https://doi.org/10.6028/NIST.AI.600-1
+
+5. OCDE (2026). OECD Digital Economy and Society Outlook 2026.
+https://www.oecd.org/en/publications/oecd-digital-economy-and-society-outlook-2026_022ed474-en.html
