@@ -1,1 +1,389 @@
 
+\documentclass[aspectratio=169,10pt]{beamer}
+
+%==================== PACKAGES ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+
+\usetikzlibrary{
+	arrows.meta,
+	positioning,
+	shapes.geometric,
+	fit,
+	calc
+}
+
+%==================== COULEURS ====================
+\definecolor{Marine}{HTML}{172554}
+\definecolor{Violet}{HTML}{6D5BD0}
+\definecolor{Gris}{HTML}{DCE3EF}
+\definecolor{Fond}{HTML}{F8FAFC}
+\definecolor{Texte}{HTML}{26334D}
+\definecolor{Vert}{HTML}{27856A}
+
+%==================== CONFIGURATION BEAMER ====================
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{footline}{
+	\hfill
+	\color{Marine}\insertframenumber
+	\hspace{0.4cm}\vspace{0.25cm}
+}
+
+\setbeamercolor{normal text}{fg=Texte,bg=Fond}
+\setbeamercolor{frametitle}{fg=Marine,bg=Fond}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+
+\setbeamercolor{structure}{fg=Violet}
+
+\setbeamertemplate{itemize item}
+{\color{Violet}\small$\blacktriangleright$}
+
+\setbeamercolor{block title}{fg=white,bg=Marine}
+\setbeamercolor{block body}{fg=Texte,bg=Gris}
+
+% Suppression des couleurs rouges par défaut
+\setbeamercolor{alertblock title}{fg=white,bg=Violet}
+\setbeamercolor{alertblock body}{fg=Texte,bg=Gris}
+
+%==================== COMMANDES ====================
+\newcommand{\motcle}[1]{\textcolor{Violet}{\textbf{#1}}}
+
+\tikzset{
+	bloc/.style={
+		rectangle,
+		rounded corners=3pt,
+		draw=Violet,
+		fill=white,
+		thick,
+		minimum height=0.8cm,
+		text width=2.25cm,
+		align=center,
+		font=\small
+	},
+	fleche/.style={
+		-{Latex[length=2.5mm]},
+		thick,
+		color=Violet
+	}
+}
+
+%==================== DOCUMENT ====================
+\begin{document}
+	
+	%==================================================
+	% PAGE 1 : INTRODUCTION ET ETUDES
+	%==================================================
+	
+	\begin{frame}{Les Large Language Models et leurs applications}
+		
+		\begin{columns}[c]
+			
+			\column{0.53\textwidth}
+			
+			\justifying
+			
+			Les \motcle{Large Language Models (LLM)} sont
+			des modèles d'intelligence artificielle entraînés
+			sur de grandes quantités de données textuelles.
+			
+			Ils permettent de comprendre, traiter et générer
+			du langage naturel.
+			
+			\vspace{0.2cm}
+			
+			\textbf{Exemples :}
+			\begin{itemize}
+				\item ChatGPT
+				\item Gemini
+				\item Claude
+			\end{itemize}
+			
+			\column{0.43\textwidth}
+			
+			\centering
+			
+			\begin{tikzpicture}[node distance=0.4cm]
+				
+				\node[bloc,text width=2.8cm] (a)
+				{\textbf{Données textuelles}};
+				
+				\node[bloc,text width=2.8cm,
+				below=of a,fill=Gris] (b)
+				{\textbf{Modèle LLM}};
+				
+				\node[bloc,text width=2.8cm,
+				below=of b,draw=Vert] (c)
+				{\textbf{Texte généré}};
+				
+				\draw[fleche] (a)--(b);
+				\draw[fleche] (b)--(c);
+				
+			\end{tikzpicture}
+			
+		\end{columns}
+		
+		\vspace{0.15cm}
+		
+		\begin{block}{Applications dans les études}
+			\begin{itemize}
+				\item Explication des cours et résumé des documents.
+				\item Aide à la rédaction et apprentissage des langues.
+				\item Préparation aux examens et génération de quiz.
+			\end{itemize}
+		\end{block}
+		
+	\end{frame}
+	
+	%==================================================
+	% PAGE 2 : TRAVAIL
+	%==================================================
+	
+	\begin{frame}{Applications dans le monde professionnel}
+		
+		\begin{center}
+			
+			\begin{tikzpicture}[node distance=0.65cm and 0.8cm]
+				
+				\node[
+				circle,
+				fill=Marine,
+				text=white,
+				minimum size=1.45cm,
+				font=\bfseries
+				] (llm) {LLM};
+				
+				\node[bloc,above left=of llm] (a)
+				{Rédaction professionnelle};
+				
+				\node[bloc,above right=of llm] (b)
+				{Analyse de documents};
+				
+				\node[bloc,below left=of llm] (c)
+				{Programmation informatique};
+				
+				\node[bloc,below right=of llm] (d)
+				{Service client};
+				
+				\draw[fleche] (llm)--(a);
+				\draw[fleche] (llm)--(b);
+				\draw[fleche] (llm)--(c);
+				\draw[fleche] (llm)--(d);
+				
+			\end{tikzpicture}
+			
+		\end{center}
+		
+		\vspace{0.25cm}
+		
+		\begin{block}{Exemple pratique}
+			Un employé peut utiliser un LLM pour rédiger
+			un e-mail, résumer une réunion et préparer
+			un rapport destiné à son équipe.
+		\end{block}
+		
+	\end{frame}
+	
+	%==================================================
+	% PAGE 3 : CREATION ET VIE QUOTIDIENNE
+	%==================================================
+	
+	\begin{frame}{Création et vie quotidienne}
+		
+		\begin{columns}[T]
+			
+			\column{0.48\textwidth}
+			
+			\textbf{\motcle{1. Applications dans la création}}
+			
+			\begin{itemize}
+				\item Création d'articles et de contenus.
+				\item Écriture d'histoires et de scénarios.
+				\item Marketing et publicité.
+				\item Développement de nouvelles idées.
+				\item Conception multimédia.
+			\end{itemize}
+			
+			\begin{tikzpicture}[node distance=0.3cm]
+				
+				\node[bloc,text width=3cm] (a)
+				{Idée initiale};
+				
+				\node[bloc,text width=3cm,below=of a] (b)
+				{Assistance du LLM};
+				
+				\node[bloc,text width=3cm,below=of b] (c)
+				{Contenu final};
+				
+				\draw[fleche] (a)--(b);
+				\draw[fleche] (b)--(c);
+				
+			\end{tikzpicture}
+			
+			\column{0.48\textwidth}
+			
+			\textbf{\motcle{2. Vie quotidienne}}
+			
+			\begin{itemize}
+				\item Recherche d'informations.
+				\item Organisation personnelle.
+				\item Préparation de recettes.
+				\item Planification de voyages.
+				\item Traduction et communication.
+			\end{itemize}
+			
+			\begin{tikzpicture}[node distance=0.3cm]
+				
+				\node[bloc,text width=3cm] (a)
+				{Besoin de l'utilisateur};
+				
+				\node[bloc,text width=3cm,below=of a] (b)
+				{Réponse du LLM};
+				
+				\node[bloc,text width=3cm,below=of b] (c)
+				{Solution proposée};
+				
+				\draw[fleche] (a)--(b);
+				\draw[fleche] (b)--(c);
+				
+			\end{tikzpicture}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%==================================================
+	% PAGE 4 : SYNTHESE ET AVANTAGES
+	%==================================================
+	
+	\begin{frame}{Synthèse et principaux avantages}
+		
+		\centering
+		
+		\renewcommand{\arraystretch}{1.55}
+		
+		\begin{tabular}{p{2.5cm}p{7.6cm}}
+			
+			\toprule
+			
+			\textbf{\color{Marine}Domaine}
+			&
+			\textbf{\color{Marine}Exemples d'utilisation}
+			\\
+			
+			\midrule
+			
+			Études
+			&
+			Résumé des cours, explication des concepts
+			et préparation aux examens.
+			\\
+			
+			Travail
+			&
+			Rédaction d'e-mails, analyse de documents
+			et programmation.
+			\\
+			
+			Création
+			&
+			Articles, scénarios, marketing et génération d'idées.
+			\\
+			
+			Vie quotidienne
+			&
+			Organisation personnelle, cuisine,
+			traduction et voyages.
+			\\
+			
+			\bottomrule
+			
+		\end{tabular}
+		
+		\vspace{0.35cm}
+		
+		\begin{block}{Les principaux avantages}
+			
+			\begin{columns}[T]
+				
+				\column{0.5\textwidth}
+				
+				\begin{itemize}
+					\item Gain de temps.
+					\item Accès rapide à l'information.
+					\item Amélioration de la productivité.
+				\end{itemize}
+				
+				\column{0.5\textwidth}
+				
+				\begin{itemize}
+					\item Assistance à la créativité.
+					\item Facilitation de l'apprentissage.
+					\item Automatisation de certaines tâches.
+				\end{itemize}
+				
+			\end{columns}
+			
+		\end{block}
+		
+	\end{frame}
+	
+	%==================================================
+	% PAGE 5 : LIMITES ET CONCLUSION
+	%==================================================
+	
+	\begin{frame}{Limites et conclusion}
+		
+		\begin{columns}[T]
+			
+			\column{0.48\textwidth}
+			
+			\begin{block}{Limites des LLM}
+				
+				\begin{itemize}
+					\item Informations parfois incorrectes.
+					\item Risque de dépendance.
+					\item Absence de jugement humain.
+					\item Nécessité de vérifier les résultats.
+				\end{itemize}
+				
+			\end{block}
+			
+			\column{0.48\textwidth}
+			
+			\begin{block}{Utilisation responsable}
+				
+				\begin{itemize}
+					\item Vérifier les informations.
+					\item Garder un esprit critique.
+					\item Protéger les données personnelles.
+					\item Utiliser les LLM comme assistants.
+				\end{itemize}
+				
+			\end{block}
+			
+		\end{columns}
+		
+		\vspace{0.3cm}
+		
+		\begin{block}{Conclusion}
+			
+			Les Large Language Models offrent de nombreuses
+			possibilités dans les études, le travail, la création
+			et la vie quotidienne. Ils améliorent la productivité
+			et facilitent plusieurs activités, mais leurs résultats
+			doivent toujours être vérifiés.
+			
+		\end{block}
+		
+	\end{frame}
+	
+\end{document}
+
