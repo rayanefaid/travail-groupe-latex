@@ -1,1 +1,131 @@
+\documentclass[12pt,a4paper]{article}
 
+%==================== PACKAGES ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{csquotes}
+
+%==================== PAGE LAYOUT ====================
+\geometry{
+    a4paper,
+    left=2.7cm,
+    right=2.7cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{0.7cm}
+\setlength{\parskip}{5pt}
+
+%==================== COLORS ====================
+\definecolor{BleuPrincipal}{RGB}{20,65,115}
+\definecolor{BleuSecondaire}{RGB}{40,95,150}
+\definecolor{NoirTexte}{RGB}{25,25,25}
+\color{NoirTexte}
+
+%==================== TITLES ====================
+\titleformat{\section}
+  {\color{BleuPrincipal}\normalfont\Large\bfseries}
+  {\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+  {\color{BleuSecondaire}\normalfont\large\bfseries}
+  {\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+  {\color{BleuSecondaire}\normalfont\normalsize\bfseries}
+  {\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titlespacing*{\subsection}{0pt}{15pt}{7pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{5pt}
+
+%==================== HEADER AND FOOTER ====================
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+
+\fancyhead[R]{\small\textcolor{BleuPrincipal}{Large Language Models}}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+%==================== PDF INFORMATION ====================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=BleuPrincipal,
+    citecolor=BleuSecondaire,
+    urlcolor=BleuSecondaire,
+    pdftitle={Étude générale des Large Language Models},
+    pdfauthor={Rapport scientifique}
+}
+
+%==================== DOCUMENT ====================
+\begin{document}
+
+\section*{Conclusion générale}
+
+En conclusion, les grands modèles de langage, désignés par l'expression
+anglaise \textit{Large Language Models} (LLM), représentent une avancée
+importante du traitement automatique du langage naturel. Fondés principalement
+sur l'architecture Transformer et entraînés sur de vastes corpus, ils apprennent
+des régularités linguistiques et génèrent du texte en prédisant successivement
+les unités les plus probables. Ce fonctionnement leur permet de traiter des
+consignes, de produire et de transformer des contenus, de résumer des documents,
+d'extraire des informations, de traduire des textes et de proposer du code.
+
+La diversité de ces capacités explique les nombreux domaines d'application des
+LLM. Dans les études, ils peuvent aider à comprendre des notions, résumer des
+cours et préparer des exercices. Dans le monde professionnel, ils facilitent
+certaines tâches de rédaction, d'analyse documentaire, de programmation et de
+communication. Ils peuvent aussi soutenir la création de contenus et certaines
+activités de la vie quotidienne. Toutefois, la qualité de leurs réponses dépend
+notamment de la formulation de la consigne, du contexte fourni et des données
+utilisées. Des instructions précises et des informations pertinentes aident à
+orienter le modèle, sans garantir à elles seules un résultat exact.
+
+Les possibilités offertes par ces outils doivent donc être accompagnées d'une
+évaluation attentive. Une réponse fluide et convaincante n'est pas nécessairement
+vraie : un LLM peut produire des hallucinations, reprendre des connaissances
+dépassées, omettre des éléments importants ou commettre des erreurs de
+raisonnement. Les limites liées à la longueur du contexte, les biais présents
+dans les données, le manque de transparence et les questions de confidentialité
+doivent également être pris en compte. L'utilisation de ces systèmes soulève
+en outre des enjeux liés aux ressources de calcul et à leur coût énergétique.
+Ces constats montrent que les LLM ne doivent pas être considérés comme des
+sources automatiquement fiables ni comme des substituts au jugement humain.
+
+Pour apprécier leurs performances, il convient d'examiner plusieurs critères
+complémentaires : la précision, la pertinence, la cohérence, la clarté et la
+fiabilité. Les tests et les benchmarks facilitent la comparaison des modèles,
+tandis que l'évaluation humaine, les indicateurs automatiques et l'analyse des
+erreurs apportent des informations différentes sur leurs résultats. Le choix
+des critères doit correspondre à la tâche, au public concerné et aux conséquences
+possibles d'une erreur. L'analyse des réponses permet ensuite de repérer les
+difficultés récurrentes, telles que les erreurs factuelles, les omissions, les
+contradictions ou les réponses hors sujet.
+
+Lorsqu'une faiblesse est identifiée, plusieurs moyens d'amélioration peuvent
+être envisagés. La formulation du prompt peut être précisée, le modèle peut être
+ajusté à un domaine particulier ou les données d'entraînement peuvent être
+sélectionnées, nettoyées et diversifiées. La stratégie retenue doit répondre
+au problème observé, puis être évaluée à nouveau afin de vérifier les progrès.
+En définitive, une utilisation efficace des LLM repose sur l'association de
+leurs capacités à une vérification rigoureuse, à la protection des informations
+et à une supervision humaine. Cette démarche permet de profiter de leurs apports
+tout en tenant compte de leurs limites et en maintenant un usage réfléchi et
+responsable.
+
+\end{document}
