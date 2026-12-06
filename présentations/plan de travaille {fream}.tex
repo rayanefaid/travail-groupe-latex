@@ -1,0 +1,90 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+%==================== PACKAGES ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+%==================== THEME ====================
+\usetheme{default}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{footline}[frame number]
+
+%==================== COLORS ====================
+\definecolor{Marine}{HTML}{172554}
+\definecolor{Violet}{HTML}{6D5BD0}
+\definecolor{Gris}{HTML}{DCE3EF}
+\definecolor{Fond}{HTML}{F8FAFC}
+\definecolor{Texte}{HTML}{26334D}
+
+%==================== GLOBAL STYLE ====================
+\setbeamercolor{normal text}{fg=Texte,bg=Fond}
+\setbeamercolor{background canvas}{bg=Fond}
+\setbeamercolor{structure}{fg=Violet}
+
+% Frame title
+\setbeamercolor{frametitle}{fg=Marine,bg=Fond}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+
+% Blocks
+\setbeamercolor{block title}{fg=white,bg=Marine}
+\setbeamercolor{block body}{fg=Texte,bg=Gris}
+
+\setbeamerfont{block title}{series=\bfseries,size=\normalsize}
+\setbeamerfont{block body}{size=\small}
+
+% Remove shadows and rounded corners
+\setbeamertemplate{blocks}[default]
+
+%==================== DOCUMENT ====================
+\begin{document}
+	
+	\begin{frame}{Plan de travail}
+		
+		\vspace{0.3cm}
+		
+		\begin{columns}[T,onlytextwidth]
+			
+			% LEFT COLUMN
+			\column{0.48\textwidth}
+			
+			\begin{block}{Chapitre 1}
+				\begin{itemize}
+					\item definition et fonctionnement des LLM
+				\end{itemize}
+		    \end{block}
+			
+			\vspace{0.35cm}
+			
+			\begin{block}{Chapitre 2}
+				\begin{itemize}
+					\item capacitée et limites des LLM
+				\end{itemize}
+			\end{block}
+			
+			% RIGHT COLUMN
+			\column{0.48\textwidth}
+			
+			\begin{block}{Chapitre 3}
+				\begin{itemize}
+					\item Application des LLM
+				\end{itemize}
+			\end{block}
+			
+			\vspace{0.35cm}
+			
+			\begin{block}{Chapitre 4}
+				\begin{itemize}
+					\item Evaluation et optimisation des LLM
+				\end{itemize}
+			\end{block}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+\end{document}
