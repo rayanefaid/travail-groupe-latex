@@ -1,1 +1,169 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{csquotes}
+\geometry{
+	a4paper,
+	left=2.7cm,
+	right=2.7cm,
+	top=2.5cm,
+	bottom=2.5cm
+}
 
+\onehalfspacing
+\setlength{\parindent}{0.7cm}
+\setlength{\parskip}{5pt}
+\definecolor{BleuPrincipal}{RGB}{20,65,115}
+\definecolor{BleuSecondaire}{RGB}{40,95,150}
+\definecolor{NoirTexte}{RGB}{25,25,25}
+\color{NoirTexte}
+
+\titleformat{\section}
+{\color{BleuPrincipal}\normalfont\Large\bfseries}
+{\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+{\color{BleuSecondaire}\normalfont\large\bfseries}
+{\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+{\color{BleuSecondaire}\normalfont\normalsize\bfseries}
+{\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titlespacing*{\subsection}{0pt}{15pt}{7pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+
+\fancyhead[R]{\small\textcolor{BleuPrincipal}
+	{Large Language Models}}
+
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=BleuPrincipal,
+	citecolor=BleuSecondaire,
+	urlcolor=BleuSecondaire,
+	pdftitle={Étude générale des Large Language Models},
+	pdfauthor={Rapport scientifique}
+}
+\begin{document}
+
+	\begin{center}
+		{\Large\bfseries\color{BleuPrincipal} Bibliographie}
+	\end{center}
+
+	\vspace{0.3cm}
+
+	\setlist[enumerate]{leftmargin=0.9cm,itemsep=5pt,label={[\arabic*]}}
+	\small
+
+	\section*{Fondements des LLM}
+
+	\begin{enumerate}
+		\item Brown, T. et al. (2020). \textit{Language Models are Few-Shot
+		Learners}. Advances in Neural Information Processing Systems (NeurIPS).
+		\url{https://arxiv.org/abs/2005.14165}
+		\item Ouyang, L. et al. (2022). \textit{Training Language Models to
+		Follow Instructions with Human Feedback}. NeurIPS.
+		\url{https://arxiv.org/abs/2203.02155}
+		\item Vaswani, A. et al. (2017). \textit{Attention Is All You Need}.
+		NeurIPS. \url{https://arxiv.org/abs/1706.03762}
+		\item Wei, J. et al. (2022a). \textit{Chain-of-Thought Prompting
+		Elicits Reasoning in Large Language Models}. NeurIPS.
+		\url{https://arxiv.org/abs/2201.11903}
+		\item Wei, J. et al. (2022b). \textit{Emergent Abilities of Large
+		Language Models}. Transactions on Machine Learning Research.
+		\url{https://arxiv.org/abs/2206.07682}
+	\end{enumerate}
+
+	\section*{Synthèses générales sur les LLM}
+
+	\begin{enumerate}[resume]
+		\item Kumar, P. (2024). \textit{Large Language Models (LLMs): Survey,
+		Technical Frameworks, and Future Challenges}. Artificial Intelligence
+		Review, 57(10), 260. \url{https://doi.org/10.1007/s10462-024-10888-y}
+		\item Peykani, P., Ramezanlou, F., Tanasescu, C. et Ghanidel, S. (2025).
+		\textit{Large Language Models: A Structured Taxonomy and Review of
+		Challenges, Limitations, Solutions, and Future Directions}. Applied
+		Sciences, 15(14), 8103. \url{https://doi.org/10.3390/app15148103}
+		\item Shahab, O., El Kurdi, B., Shaukat, A., Nadkarni, G. et Soroush, A.
+		(2024). \textit{Large Language Models: A Primer and Gastroenterology
+		Applications}. Therapeutic Advances in Gastroenterology, 17.
+		\url{https://doi.org/10.1177/17562848241227031}
+		\item Zhao, W. X. et al. (2023). \textit{A Survey of Large Language
+		Models}. arXiv:2303.18223. \url{https://arxiv.org/abs/2303.18223}
+	\end{enumerate}
+
+	\section*{Évaluation des performances}
+
+	\begin{enumerate}[resume]
+		\item Liang, P. et al. (2022). \textit{Holistic Evaluation of Language
+		Models (HELM)}. arXiv:2211.09110. \url{https://arxiv.org/abs/2211.09110}
+		\item Srivastava, A. et al. (2022). \textit{Beyond the Imitation Game:
+		Quantifying and Extrapolating the Capabilities of Language Models
+		(BIG-bench)}. arXiv:2206.04615. \url{https://arxiv.org/abs/2206.04615}
+		\item Zheng, L. et al. (2023). \textit{Judging LLM-as-a-Judge with
+		MT-Bench and Chatbot Arena}. NeurIPS.
+		\url{https://arxiv.org/abs/2306.05685}
+	\end{enumerate}
+
+	\section*{Limites, risques et fiabilité}
+
+	\begin{enumerate}[resume]
+		\item Bender, E. M., Gebru, T., McMillan-Major, A. et Shmitchell, S.
+		(2021). \textit{On the Dangers of Stochastic Parrots: Can Language
+		Models Be Too Big?} Actes de la conférence ACM FAccT.
+		\url{https://doi.org/10.1145/3442188.3445922}
+		\item Ji, Z. et al. (2023). \textit{Survey of Hallucination in Natural
+		Language Generation}. ACM Computing Surveys, 55(12).
+		\url{https://doi.org/10.1145/3571730}
+		\item Lewis, P. et al. (2020). \textit{Retrieval-Augmented Generation
+		for Knowledge-Intensive NLP Tasks}. NeurIPS.
+		\url{https://arxiv.org/abs/2005.11401}
+		\item NIST (2024). \textit{Artificial Intelligence Risk Management
+		Framework: Generative Artificial Intelligence Profile} (NIST AI 600-1).
+		\url{https://doi.org/10.6028/NIST.AI.600-1}
+		\item Strubell, E., Ganesh, A. et McCallum, A. (2019). \textit{Energy
+		and Policy Considerations for Deep Learning in NLP}. Actes de l'ACL.
+		\url{https://arxiv.org/abs/1906.02243}
+	\end{enumerate}
+
+	\section*{Applications et impacts}
+
+	\begin{enumerate}[resume]
+		\item Doshi, A. R. et Hauser, O. P. (2024). \textit{Generative AI
+		Enhances Individual Creativity but Reduces the Collective Diversity of
+		Novel Content}. Science Advances, 10(28), eadn5290.
+		\url{https://doi.org/10.1126/sciadv.adn5290}
+		\item Noy, S. et Zhang, W. (2023). \textit{Experimental Evidence on the
+		Productivity Effects of Generative Artificial Intelligence}. Science,
+		381(6654), 187--192. \url{https://doi.org/10.1126/science.adh2586}
+		\item OCDE (2026). \textit{OECD Digital Economy and Society Outlook
+		2026}. Éditions OCDE.
+		\url{https://www.oecd.org/en/publications/oecd-digital-economy-and-society-outlook-2026_022ed474-en.html}
+		\item UNESCO (2023). \textit{Guidance for Generative AI in Education
+		and Research}.
+		\url{https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research}
+	\end{enumerate}
+
+\end{document}
