@@ -1,1 +1,1813 @@
-e
+\documentclass[12pt,a4paper]{article}
+
+%==================== PACKAGES ====================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{csquotes}
+
+%==================== MISE EN PAGE ====================
+
+\geometry{
+	a4paper,
+	left=2.7cm,
+	right=2.7cm,
+	top=2.5cm,
+	bottom=2.5cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+%==================== COULEURS ====================
+
+\definecolor{BleuPrincipal}{RGB}{20,65,115}
+\definecolor{BleuSecondaire}{RGB}{40,95,150}
+\definecolor{NoirTexte}{RGB}{25,25,25}
+\definecolor{GrisClair}{RGB}{225,230,236}
+
+\color{NoirTexte}
+\titleformat{\section}
+{\color{BleuPrincipal}\normalfont\Large\bfseries}
+{\thesection}{1em}{}
+\titleformat{\subsection}
+{\color{BleuSecondaire}\normalfont\Large\bfseries}
+{\thesection}{1em}{}
+
+
+%==================== EN-TETE ET PIED DE PAGE ====================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[R]{\small\textcolor{BleuPrincipal}
+	{Large Language Models}}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyfoot[C]{\small\thepage}
+
+%==================== HYPERREF ====================
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=BleuPrincipal,
+	citecolor=BleuSecondaire,
+	urlcolor=BleuSecondaire,
+	pdftitle={Les modèles de langage de grande taille (LLM)},
+	pdfauthor={Rapport scientifique}
+}
+
+%==================== TITRE DU SOMMAIRE ====================
+
+\newcommand{\TitreSommaire}{%
+	\begin{center}
+		
+		\vspace*{0.2cm}
+		
+		{\color{BleuPrincipal}
+			\fontsize{27}{32}\selectfont
+			\bfseries
+			SOMMAIRE
+		}
+		
+		\vspace{0.4cm}
+		
+		{\color{BleuPrincipal}
+			\fontsize{16}{20}\selectfont
+			\bfseries
+			Les modèles de langage de grande taille (LLM)
+		}
+		
+		\vspace{0.3cm}
+		
+	\end{center}
+}
+
+%==================== STYLE DES CHAPITRES ====================
+
+\newcommand{\TitreChapitre}[2]{%
+	\par\vspace{0.45cm}
+	\noindent
+	{\color{BleuPrincipal}
+		\fontsize{14}{17}\selectfont
+		\bfseries #1 : #2}
+	\par\vspace{0.12cm}
+}
+
+%==================== STYLE DES SOUS-TITRES ====================
+
+\newcommand{\TitreSous}[2]{%
+	\par
+	\noindent
+	\hspace{0.45cm}
+	{\color{BleuSecondaire}
+		\fontsize{10.5}{13}\selectfont
+		\bfseries #1}
+	\hspace{0.15cm}
+	{\color{NoirTexte}
+		\fontsize{10.5}{13}\selectfont
+		#2}
+	\par\vspace{0.07cm}
+}
+
+%==================== DEBUT DU DOCUMENT ====================
+
+\begin{document}
+	
+	%==================================================
+	%                 PAGE DE GARDE
+	%==================================================
+	
+	% Configuration spéciale de la page de garde
+	
+	\newgeometry{
+		a4paper,
+		left=2.7cm,
+		right=2.7cm,
+		top=2cm,
+		bottom=2cm
+	}
+	
+	\begin{titlepage}
+		
+		\thispagestyle{empty}
+		
+		\begin{center}
+			
+			%==================== LOGO ECOLE ====================
+			
+			\vspace*{-1.8cm}
+			
+			\includegraphics[
+			width=\textwidth,
+			keepaspectratio
+			]{IMAGE.00.png}
+			
+			%==================== TITLE ====================
+			
+			\vspace{1.3cm}
+			
+			{\Large\bfseries\color{BleuSecondaire}
+				RAPPORT SCIENTIFIQUE}
+			
+			\vspace{1.1cm}
+			
+			{\LARGE\bfseries\color{BleuPrincipal}
+				Les modèles de langage de grande taille (LLM)}
+			
+			%==================== INFORMATION ====================
+			
+			\vspace{3.5cm}
+			
+			\begin{minipage}{0.85\textwidth}
+				
+				\begin{flushleft}
+					
+					%==================== MODULE ====================
+					
+					{\large\bfseries\color{BleuPrincipal}
+						Module :}
+					
+					\vspace{0.08cm}
+					
+					\hspace{0.5cm}
+					{\normalsize\bfseries
+						OUTILS NUMÉRIQUES, PROGRAMMATION
+						COLLABORATIVE ET CULTURE DIGITALE
+					}
+					
+					\vspace{0.8cm}
+					
+					%==================== REALISE PAR ====================
+					
+					{\large\bfseries\color{BleuPrincipal}
+						Réalisé par :}
+					
+					\vspace{0.08cm}
+					
+					{\normalsize
+						\begin{itemize}
+							\setlength{\itemsep}{0pt}
+							\setlength{\topsep}{0pt}
+							\setlength{\parskip}{0pt}
+							
+							\item EL MAIMOUNI Anas
+							\item TABIK Mouad
+							\item BELFATMI Saad
+							\item ELAISSAOUI Yahya
+							
+						\end{itemize}
+					}
+					
+					\vspace{0.8cm}
+					
+					%==================== ENCADRE PAR ====================
+					
+					{\large\bfseries\color{BleuPrincipal}
+						Encadré par :}
+					
+					\vspace{0.08cm}
+					
+					\hspace{0.5cm}
+					{\normalsize
+						Pr. JIBOUNI
+					}
+					
+				\end{flushleft}
+				
+			\end{minipage}
+			
+		\end{center}
+		
+	\end{titlepage}
+	
+	% Retour à la mise en page normale du rapport
+	
+	\restoregeometry
+	
+	%==================================================
+	%                    SOMMAIRE
+	%==================================================
+	
+	\TitreSommaire
+	
+	%==================================================
+	% CHAPITRE 1
+	%==================================================
+	
+	\TitreChapitre{CHAPITRE 1}
+	{Qu'est-ce qu'un LLM et comment fonctionne-t-il ?}
+	
+	\TitreSous{1.}{Introduction générale}
+	
+	\TitreSous{2.}{Définition et caractéristiques des LLM}
+	
+	\TitreSous{2.1}{Définition générale}
+	
+	\TitreSous{2.2}{Principe général de fonctionnement}
+	
+	\TitreSous{2.3}{Les données d'entraînement}
+	
+	\TitreSous{3.}{Principales fonctionnalités des LLM}
+	
+	\TitreSous{3.1}{Exploitation des connaissances}
+	
+	\TitreSous{3.2}{Génération du langage naturel}
+	
+	\TitreSous{3.3}{Raisonnement complexe}
+	
+	\TitreSous{3.4}{Assistance à la programmation}
+	
+	\TitreSous{3.5}{Applications dans différents domaines}
+	
+	%==================================================
+	% CHAPITRE 2
+	%==================================================
+	
+	\TitreChapitre{CHAPITRE 2}
+	{Capacités et limites des LLM}
+	
+	\TitreSous{}{Introduction}
+	
+	\TitreSous{4.}{Les capacités des LLM}
+	
+	\TitreSous{4.1}{La compréhension et la génération du langage}
+	
+	\TitreSous{4.2}{L'apprentissage en contexte et la polyvalence}
+	
+	\TitreSous{4.3}{Le raisonnement, la programmation et la multimodalité}
+	
+	\TitreSous{4.4}{L'origine de ces capacités}
+	
+	\TitreSous{5.}{Les limites techniques des LLM}
+	
+	\TitreSous{5.1}{Les hallucinations}
+	
+	\TitreSous{5.2}{Des connaissances figées}
+	
+	\TitreSous{6.}{Les limites du raisonnement et du contexte}
+	
+	\TitreSous{6.1}{Les limites éthiques, sociales et environnementales}
+	
+	\TitreSous{6.2}{Les biais}
+	
+	\TitreSous{6.3}{La confidentialité des données}
+	
+	\TitreSous{6.4}{Le coût énergétique}
+	
+	\TitreSous{6.5}{L'absence de compréhension et de transparence}
+	
+	\TitreSous{7.}{Synthèse et bonnes pratiques}
+	
+	\TitreSous{}{Conclusion}
+	
+	%==================================================
+	% CHAPITRE 3
+	%==================================================
+	
+	\TitreChapitre{CHAPITRE 3}
+	{Applications des LLM}
+	
+	\TitreSous{8.}{Applications des Large Language Models}
+	
+	\TitreSous{8.1}{Applications dans les études}
+	
+	\TitreSous{8.2}{Applications dans le travail}
+	
+	\TitreSous{8.3}{Applications dans la création}
+	
+	\TitreSous{8.4}{Applications dans la vie quotidienne}
+	
+	\TitreSous{8.5}{Synthèse des principales applications}
+	
+	\TitreSous{}{Conclusion}
+	
+	%==================================================
+	% CHAPITRE 4
+	%==================================================
+	
+	\TitreChapitre{CHAPITRE 4}
+	{Évaluation et optimisation des performances des LLM}
+	
+	\TitreSous{}{Introduction générale}
+	
+	\TitreSous{9.}{Les critères d’évaluation des LLM}
+	
+	\TitreSous{9.1}{La précision et la pertinence des réponses}
+	
+	\TitreSous{9.2}{La cohérence et la clarté du contenu généré}
+	
+	\TitreSous{9.3}{La fiabilité et la qualité des informations}
+	
+	\TitreSous{10.}{Les méthodes d’évaluation des performances}
+	
+	\TitreSous{10.1}{Les tests et les benchmarks}
+	
+	\TitreSous{10.2}{L’évaluation humaine et automatique}
+	
+	\TitreSous{10.3}{L’analyse des erreurs et des résultats}
+	
+	\TitreSous{11.}{Les stratégies d’optimisation des LLM}
+	
+	\TitreSous{11.1}{L’amélioration des prompts (Prompt Engineering)}
+	
+	\TitreSous{11.2}{L’ajustement des modèles (Fine-tuning)}
+	
+	\TitreSous{11.3}{L’amélioration de la qualité des données d’entraînement}
+	\TitreChapitre{conclusion}
+	
+	%==================================================
+	% FIN DU SOMMAIRE
+	%==================================================
+	\newpage 
+	\begin{center}
+		{\Large\bfseries\color{BleuPrincipal}
+			Chapitre 1 : Qu'est-ce qu'un LLM et comment fonctionne-t-il}
+	\end{center}
+		\section{Introduction générale}
+	
+	Le traitement automatique du langage naturel (TALN), connu sous l'appellation anglaise Natural Language Processing (NLP), constitue un domaine de recherche visant à permettre aux systèmes informatiques de traiter, d'analyser et d'interpréter le langage humain. Avec l'augmentation considérable des données textuelles et la diversification des besoins liés à leur exploitation, le développement de systèmes capables de traiter efficacement le langage est devenu un enjeu majeur.
+	
+	Cependant, le langage humain présente une complexité particulière, caractérisée notamment par l'ambiguïté des expressions, la diversité des structures linguistiques et la dépendance du sens au contexte. Les approches traditionnelles, fondées principalement sur des règles prédéfinies ou sur des modèles spécialisés dans des tâches particulières, ont montré certaines limites face à cette complexité. Par ailleurs, la nécessité de développer des systèmes capables de prendre en charge plusieurs tâches linguistiques, tout en exploitant de grandes quantités de données, a progressivement orienté les recherches vers des architectures plus performantes et plus polyvalentes.
+	
+	Dans ce contexte, les progrès réalisés dans l'apprentissage profond (*Deep Learning*) et l'apparition de l'architecture Transformer (Vaswani et al., 2017) ont ouvert de nouvelles perspectives pour le traitement du langage naturel. Ces avancées ont notamment favorisé le développement de modèles pré-entraînés sur de vastes corpus textuels, conduisant progressivement à l'émergence des grands modèles de langage, désignés par l'expression anglaise *Large Language Models (LLM)* (Zhao et al., 2023).
+	
+	%========================================
+	% PARTIE II : DEFINITION
+	%========================================
+	
+	\section{Définition et caractéristiques des LLM}
+	
+	\subsection{Définition générale}
+	
+	Les grands modèles de langage, ou
+	\textit{Large Language Models (LLM)}, représentent
+	une catégorie de modèles d'intelligence artificielle
+	spécialisés dans le traitement du langage naturel.
+	Ils sont conçus pour apprendre les structures
+	linguistiques, les relations entre les mots et les
+	régularités présentes dans de vastes ensembles
+	de données textuelles.
+	
+	Selon Peykani et al. (2025), ces modèles figurent
+	parmi les avancées majeures du traitement automatique
+	du langage naturel, notamment grâce à leurs capacités
+	de compréhension et de génération du langage.
+	
+	Leur développement repose principalement sur
+	les techniques d'apprentissage profond
+	(\textit{Deep Learning}), qui permettent aux réseaux
+	de neurones d'apprendre automatiquement des
+	représentations complexes à partir des données
+	d'entraînement. Les architectures Transformer
+	constituent notamment une base technique importante
+	pour plusieurs modèles de langage contemporains.
+	
+	
+	\subsection{Principe général de fonctionnement}
+	
+	Le fonctionnement fondamental d'un LLM repose
+	sur la modélisation probabiliste du langage.
+	Lorsqu'un utilisateur fournit un texte, le modèle
+	traite cette entrée afin de déterminer les éléments
+	linguistiques qui la composent et les relations
+	qui existent entre eux.
+	
+	Une notion essentielle dans ce processus est celle
+	de \textit{Token}. Un token représente une unité
+	élémentaire utilisée par le modèle pour traiter
+	le texte. Il peut correspondre à un mot complet,
+	à une partie de mot ou à un caractère, selon
+	la méthode de tokenisation employée.
+	
+	Le texte fourni est d'abord transformé en une
+	séquence de tokens. Ces unités sont ensuite
+	converties en représentations numériques permettant
+	au réseau neuronal de les exploiter. Le modèle
+	analyse alors les relations entre ces représentations
+	afin de construire une représentation du contexte.
+	
+	Dans le cas des modèles génératifs, le processus
+	repose principalement sur la prédiction du token
+	suivant. À chaque étape, le modèle estime les
+	probabilités des différents tokens susceptibles
+	de suivre la séquence déjà traitée, puis sélectionne
+	un élément en fonction de sa stratégie de génération.
+	
+	Cette opération est répétée jusqu'à l'obtention
+	d'une réponse complète ou jusqu'à ce qu'une
+	condition d'arrêt soit satisfaite. Le texte généré
+	résulte ainsi d'une succession de prédictions
+	probabilistes conditionnées par le contexte précédent
+	(Peykani et al., 2025).
+	
+	Il est important de préciser que cette capacité
+	de génération ne signifie pas nécessairement que
+	le modèle possède une compréhension du monde
+	identique à celle d'un être humain. Ses réponses
+	sont produites à partir des régularités apprises
+	pendant l'entraînement et des informations
+	disponibles dans le contexte de la requête.
+	
+	\subsection{Les données d'entraînement}
+	
+	Les performances d'un grand modèle de langage
+	dépendent notamment de la quantité, de la diversité
+	et de la qualité des données utilisées pendant
+	son entraînement.
+	
+	Ces données peuvent provenir de différentes sources,
+	notamment des livres, des articles scientifiques,
+	des documents numériques, des sites Internet
+	et d'autres contenus textuels disponibles.
+	
+	Avant leur utilisation, les données peuvent subir
+	plusieurs opérations de préparation, telles que
+	le nettoyage, la suppression des doublons et
+	la normalisation. Ces opérations permettent
+	d'améliorer la qualité des informations utilisées
+	pour l'apprentissage.
+	
+	L'entraînement initial, appelé
+	\textit{pré-entraînement (Pre-training)}, permet
+	au modèle d'acquérir des représentations générales
+	du langage à partir d'un corpus volumineux.
+	
+	Cette étape peut être suivie d'un ajustement
+	spécifique, appelé \textit{Fine-tuning}, qui consiste
+	à adapter le modèle à des tâches particulières
+	ou à des domaines d'application déterminés.
+	
+	Les différentes étapes de préparation des données
+	et d'entraînement jouent ainsi un rôle essentiel
+	dans les capacités finales du modèle
+	(Peykani et al., 2025).
+	
+	%========================================
+	% PARTIE III : FONCTIONNALITES
+	%========================================
+	
+	\section{Principales fonctionnalités des LLM}
+	
+	Les grands modèles de langage disposent de
+	plusieurs capacités qui leur permettent d'intervenir
+	dans différentes tâches de traitement de
+	l'information. Selon Shahab et al. (2024),
+	leurs capacités peuvent être regroupées en trois
+	grandes catégories : l'exploitation des connaissances
+	(\textit{Knowledge Utilization}), la génération
+	du langage (\textit{Language Generation}) et
+	le raisonnement complexe (\textit{Complex Reasoning}).
+	
+	\subsection{Exploitation des connaissances}
+	
+	L'exploitation des connaissances constitue l'une
+	des principales fonctionnalités des LLM. Elle
+	consiste à mobiliser les informations apprises
+	pendant l'entraînement ou fournies dans le contexte
+	afin de traiter une requête et de produire
+	une réponse pertinente.
+	
+	Cette capacité permet notamment de répondre
+	à des questions, d'extraire des informations
+	importantes d'un document et de reformuler
+	des connaissances sous une forme adaptée
+	aux besoins de l'utilisateur.
+	
+	Dans ce contexte, les modèles peuvent être utilisés
+	pour faciliter l'accès à l'information et améliorer
+	les interactions entre les utilisateurs et les
+	systèmes informatiques.
+	
+	Il convient toutefois de distinguer les connaissances
+	acquises pendant l'entraînement des informations
+	obtenues à partir de sources externes. En effet,
+	un modèle ne dispose pas nécessairement d'un
+	accès direct et permanent à des informations
+	actualisées. La pertinence de ses réponses dépend
+	donc des données apprises, du contexte disponible
+	et des éventuels outils externes auxquels il peut
+	être connecté.
+	
+	\subsection{Génération du langage naturel}
+	
+	La génération du langage représente une autre
+	fonctionnalité fondamentale des LLM. Elle consiste
+	à produire de nouveaux contenus textuels à partir
+	d'une instruction, d'une question ou d'un ensemble
+	d'informations fourni en entrée.
+	
+	Cette fonctionnalité peut être exploitée dans
+	plusieurs opérations :
+	
+	\begin{itemize}[leftmargin=1cm,itemsep=5pt]
+		
+		\item \textbf{Génération de texte :}
+		production de paragraphes, d'articles, de rapports
+		et de différents types de contenus écrits.
+		
+		\item \textbf{Traduction automatique :}
+		conversion d'un contenu textuel d'une langue
+		vers une autre tout en essayant de préserver
+		son sens initial.
+		
+		\item \textbf{Résumé automatique :}
+		identification et présentation des informations
+		essentielles d'un document sous une forme
+		plus concise.
+		
+		\item \textbf{Reformulation :}
+		modification de la structure ou du vocabulaire
+		d'un texte afin d'en proposer une nouvelle
+		formulation tout en conservant son sens général.
+		
+		\item \textbf{Complétion de texte :}
+		continuation d'une séquence textuelle à partir
+		du contexte déjà fourni.
+		
+	\end{itemize}
+	
+	Ces différentes capacités permettent d'utiliser
+	les LLM dans des situations nécessitant la création,
+	la transformation ou l'organisation de contenus
+	linguistiques. Elles contribuent également à
+	automatiser certaines opérations rédactionnelles
+	et à faciliter le traitement de documents volumineux.
+	
+	Shahab et al. (2024) distinguent notamment les
+	tâches de génération de texte de celles liées
+	à l'exploitation des connaissances, en soulignant
+	leur utilisation dans la traduction, le résumé
+	et la reformulation.
+	
+	\subsection{Raisonnement complexe}
+	
+	Les LLM peuvent également être utilisés pour
+	traiter des tâches nécessitant plusieurs étapes
+	d'analyse et de raisonnement. Ces tâches peuvent
+	impliquer des connaissances générales ou techniques
+	et nécessiter l'établissement de relations entre
+	différentes informations.
+	
+	Dans le domaine scientifique, cette capacité peut
+	être mobilisée pour expliquer des concepts,
+	analyser des problèmes, proposer des pistes
+	de résolution et organiser des informations
+	complexes.
+	
+	Dans le domaine informatique, elle peut notamment
+	contribuer à l'analyse de problèmes de programmation,
+	à l'explication d'algorithmes et à l'identification
+	d'erreurs dans un programme.
+	
+	Cependant, les performances obtenues dans ces
+	tâches ne sont pas systématiquement garanties.
+	Les résultats peuvent varier selon la complexité
+	du problème, la formulation de la requête et
+	les informations disponibles dans le contexte.
+	Une vérification des réponses demeure donc
+	nécessaire, particulièrement dans les domaines
+	exigeant une grande précision.
+	
+	\subsection{Assistance à la programmation}
+	
+	L'assistance à la programmation constitue une
+	application importante des modèles de langage.
+	Grâce à leur capacité à traiter des séquences
+	textuelles et des structures de code, certains
+	LLM peuvent intervenir dans différentes étapes
+	du développement logiciel.
+	
+	Ils peuvent notamment générer des fragments
+	de code à partir d'instructions formulées en
+	langage naturel, expliquer le fonctionnement
+	d'un programme, proposer des corrections
+	et faciliter la compréhension d'algorithmes.
+	
+	Cette fonctionnalité peut également être utilisée
+	pour compléter automatiquement du code existant,
+	traduire un programme d'un langage informatique
+	vers un autre et aider à identifier certaines
+	erreurs syntaxiques ou logiques.
+	
+	Kumar (2024) présente notamment la génération
+	et la complétion de code parmi les domaines
+	d'application des grands modèles de langage.
+	
+	Malgré ces possibilités, le code produit par
+	un modèle n'est pas nécessairement correct
+	ou optimal. Il doit être examiné, testé et validé
+	avant toute utilisation dans un environnement
+	informatique réel.
+	
+	\subsection{Applications dans différents domaines}
+	
+	Les fonctionnalités des LLM permettent leur
+	intégration dans plusieurs secteurs d'activité.
+	Leur capacité à traiter et à générer des informations
+	linguistiques leur confère une certaine polyvalence
+	dans les environnements professionnels et
+	scientifiques.
+	
+	Dans le domaine de l'éducation, ils peuvent
+	contribuer à la création de supports pédagogiques,
+	à l'explication de notions complexes et à
+	l'accompagnement des activités d'apprentissage.
+	
+	Dans le domaine médical, ils peuvent être utilisés
+	pour faciliter l'analyse de documents, organiser
+	des informations et assister certaines activités
+	de recherche. Leur utilisation dans ce secteur
+	nécessite néanmoins une validation humaine
+	et des précautions particulières concernant
+	la confidentialité et la fiabilité des informations.
+	
+	Dans le domaine de la recherche scientifique,
+	les LLM peuvent faciliter la synthèse documentaire,
+	la reformulation de contenus et l'exploration
+	de nouvelles pistes de recherche.
+	
+	Enfin, dans le secteur professionnel, ils peuvent
+	contribuer à automatiser certaines tâches
+	rédactionnelles, à faciliter la communication
+	et à améliorer l'accès à l'information.
+	
+	Ces exemples illustrent la diversité des usages
+	possibles des grands modèles de langage et
+	leur capacité à intervenir dans des contextes
+	variés (Kumar, 2024 ; Shahab et al., 2024).
+	\newpage
+	
+	\begin{center}
+		{\Large\bfseries\color{BleuPrincipal}
+			Chapitre 2 : Capacités et limites des LLM}
+	\end{center}
+	
+	\section*{Introduction}
+	
+	Les grands modèles de langage (\textit{Large Language Models}, LLM)
+	se sont imposés comme des outils capables de rédiger, de résumer,
+	de traduire, d'expliquer ou de produire du code informatique. Leur
+	polyvalence donne parfois l'impression qu'ils comprennent le langage
+	à la manière d'un être humain. Pourtant, un LLM fonctionne en
+	prédisant la suite de texte la plus probable à partir du contexte.
+	Ce principe explique à la fois ses performances remarquables et ses
+	faiblesses : il peut produire un texte fluide et convaincant sans
+	que son contenu soit exact ou impartial.
+	
+	Ce chapitre présente d'abord les principales capacités des LLM et
+	leurs origines, puis analyse leurs limites techniques, éthiques et
+	environnementales, avant de proposer une synthèse et des
+	recommandations pour un usage responsable.
+	
+	\newpage
+	
+	\section{Les capacités des LLM}
+	
+	\subsection{La compréhension et la génération du langage}
+	
+	Un LLM peut interpréter une consigne formulée librement, identifier
+	l'intention de l'utilisateur et produire une réponse adaptée au ton,
+	au niveau de langue et au format demandés. Cette capacité s'étend à de nombreuses langues, avec une
+	qualité toutefois plus élevée pour les langues fortement représentées
+	dans les données d'entraînement.
+	
+	\subsection{L'apprentissage en contexte et la polyvalence}
+	
+	Il suffit souvent de fournir quelques exemples dans la consigne pour
+	que le modèle reproduise le format ou le raisonnement attendu, sans
+	modification de ses paramètres : c'est l'apprentissage en contexte
+	(\textit{in-context learning}). Un même modèle peut donc classer des
+	avis, extraire des informations, générer un questionnaire ou proposer
+	un plan de rapport. La qualité du résultat dépend alors fortement de
+	la précision de la consigne, d'où l'importance du
+	\textit{prompt engineering}.
+	
+	\subsection{Le raisonnement, la programmation et la multimodalité}
+	
+	Les LLM récents savent décomposer un problème en étapes successives,
+	ce qui améliore leurs résultats sur des exercices logiques ou
+	arithmétiques simples. En informatique, ils peuvent générer, expliquer
+	ou corriger du code. Enfin, de nombreux modèles sont devenus
+	multimodaux : ils analysent des images, des tableaux ou des documents
+	PDF.
+	
+	\subsection{L'origine de ces capacités}
+	
+	Ces performances reposent sur trois facteurs principaux :
+	\textbf{l'échelle} des données et du nombre de paramètres,
+	\textbf{l'architecture Transformer}, dont le mécanisme d'attention
+	relie chaque mot à son contexte, et \textbf{l'ajustement par retour
+		humain} (RLHF), qui rend les réponses plus utiles et mieux alignées
+	sur les consignes.
+	
+	\newpage
+	
+	\section{Les limites techniques des LLM}
+	
+	\subsection{Les hallucinations}
+	
+	Une hallucination est un contenu présenté comme vrai alors qu'il est
+	faux ou invérifiable. Un LLM peut inventer une date, un chiffre ou une
+	référence bibliographique complète, avec des auteurs crédibles. Le
+	risque est accentué par le ton assuré des réponses, qui rend difficile
+	la distinction entre information fiable et information inventée.
+	Par exemple, à qui demande des sources sur un sujet précis, le
+	modèle peut proposer des articles dont le titre et les auteurs
+	semblent réels, mais qui n'ont jamais été publiés.
+	
+	\subsection{Des connaissances figées}
+	
+	Les connaissances d'un LLM s'arrêtent à la date de fin de ses données
+	d'entraînement. Sans accès à des outils de recherche, il ignore les
+	événements récents et peut présenter comme actuelle une information
+	devenue obsolète. Les erreurs et les lacunes des données se retrouvent
+	également dans ses réponses.
+	
+	\subsection{Les limites du raisonnement et du contexte}
+	
+	Les LLM restent fragiles face aux calculs longs et aux raisonnements
+	comportant de nombreuses étapes : une légère reformulation de l'énoncé
+	peut changer la réponse. Ils ne peuvent en outre traiter qu'une
+	quantité limitée de texte à la fois (la fenêtre de contexte), et
+	exploitent moins bien les informations placées au milieu d'un long
+	document.
+	
+	\newpage
+	
+	\section{Les limites éthiques, sociales et environnementales}
+	
+	Au-delà des aspects techniques, l'usage des LLM soulève des questions
+	qui concernent les utilisateurs, les organisations et la société dans
+	son ensemble.
+	
+	\subsection{Les biais}
+	
+	Les LLM apprennent à partir de textes produits par des humains et
+	reproduisent donc les stéréotypes qui y sont présents :
+	représentations genrées de certains métiers, préjugés culturels ou
+	domination de certaines langues et de certains points de vue. Ces
+	biais peuvent avoir des conséquences concrètes lorsque les modèles
+	servent à trier des candidatures ou à produire des contenus éducatifs.
+	
+	\subsection{La confidentialité des données}
+	
+	Les informations saisies dans un outil conversationnel peuvent être
+	conservées et, selon les conditions d'utilisation, servir à améliorer
+	le service. Partager des données personnelles, des documents internes
+	ou des informations confidentielles présente donc un risque réel.
+	En Europe, ces enjeux sont encadrés par le Règlement général sur la
+	protection des données (RGPD).
+	
+	\subsection{Le coût énergétique}
+	
+	L'entraînement d'un LLM mobilise d'importantes ressources de calcul
+	pendant de longues périodes, et son utilisation quotidienne par des
+	millions de personnes représente également un coût non négligeable.
+	Ces considérations encouragent la recherche de modèles plus efficaces
+	et un usage proportionné aux besoins réels.
+	
+	\subsection{L'absence de compréhension et de transparence}
+	
+	Un LLM ne possède ni conscience, ni intention, ni expérience du monde :
+	il manipule des représentations statistiques du langage. De plus, il
+	est difficile d'expliquer pourquoi il produit une réponse plutôt
+	qu'une autre, ce qui complique l'attribution des responsabilités en
+	cas d'erreur, notamment dans la santé, le droit ou l'éducation.
+	
+	\newpage
+	
+	\section{Synthèse et bonnes pratiques}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{|p{6.2cm}|p{6.2cm}|}
+			\hline
+			\textbf{\color{BleuPrincipal}Capacités} &
+			\textbf{\color{BleuPrincipal}Limites associées} \\
+			\hline
+			Textes fluides et adaptés au contexte &
+			Hallucinations présentées avec assurance \\
+			\hline
+			Large éventail de connaissances &
+			Connaissances figées \\
+			\hline
+			Polyvalence et apprentissage en contexte &
+			Dépendance à la formulation de la consigne \\
+			\hline
+			Raisonnement guidé et programmation &
+			Erreurs sur les calculs et raisonnements longs \\
+			\hline
+			Multilinguisme et multimodalité &
+			Biais et fenêtre de contexte limitée \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	Pour un usage responsable, il convient de \textbf{vérifier} les faits
+	importants dans des sources fiables, de \textbf{formuler des consignes
+		précises} (contexte, rôle, contraintes), de \textbf{ne jamais partager}
+	de données sensibles et de \textbf{conserver un esprit critique} :
+	le LLM est un assistant, non une source d'autorité.
+	
+	\section*{Conclusion}
+	
+	Les LLM disposent de capacités remarquables pour comprendre et produire
+	du langage, s'adapter à de nombreuses tâches et assister l'utilisateur
+	dans des domaines variés. Ces mêmes mécanismes expliquent toutefois
+	leurs limites : parce qu'ils génèrent un texte probable plutôt qu'un
+	texte vérifié, ils peuvent halluciner, reproduire des biais ou commettre
+	des erreurs de raisonnement. Ce sont donc des outils puissants mais
+	faillibles, dont la valeur dépend de la rigueur de leur utilisation.
+	Cette exigence rejoint directement la question de l'évaluation des
+	performances, traitée dans le chapitre suivant.
+	\newpage 
+	\begin{center}
+		{\Large\bfseries\color{BleuPrincipal}
+			Chapitre 3 : Applications des LLM}
+	\end{center}
+	\section{Applications des Large Language Models}
+	
+	Les Large Language Models (LLM) occupent aujourd'hui
+	une place importante dans plusieurs domaines de la vie.
+	Grâce à leur capacité à comprendre et à générer du langage
+	naturel, ils permettent d'assister les utilisateurs dans
+	différentes tâches, notamment dans les études, le travail,
+	la création et la vie quotidienne.
+	
+	Ces modèles, tels que ChatGPT, Gemini et Claude, offrent
+	de nombreuses possibilités pour faciliter l'accès à
+	l'information, améliorer la productivité et stimuler
+	la créativité.
+	
+	% ================= 1. ETUDES =================
+	
+	\subsection{Applications dans les études}
+	
+	Les LLM représentent des outils utiles pour les étudiants
+	et les enseignants. Ils facilitent l'apprentissage,
+	expliquent des notions complexes et accompagnent les
+	utilisateurs dans leurs activités académiques.
+	
+	Parmi leurs principales utilisations dans le domaine
+	des études, on peut citer :
+	
+	\begin{itemize}[leftmargin=1cm]
+		
+		\item \textbf{Explication des cours :}
+		Les LLM peuvent expliquer des concepts difficiles
+		dans différentes matières, comme les mathématiques,
+		l'informatique, la physique ou les langues.
+		
+		\item \textbf{Résumé des documents :}
+		Ils peuvent résumer des cours, des articles
+		scientifiques et des documents volumineux afin
+		de faciliter la révision.
+		
+		\item \textbf{Aide à la rédaction :}
+		Ils peuvent aider les étudiants à organiser leurs
+		idées, structurer leurs rapports et améliorer
+		la qualité de leurs textes.
+		
+		\item \textbf{Apprentissage des langues :}
+		Ils permettent de pratiquer une langue étrangère,
+		corriger les erreurs grammaticales et proposer
+		des exercices adaptés.
+		
+		\item \textbf{Préparation aux examens :}
+		Ils peuvent générer des quiz, des questions
+		d'entraînement et des exercices avec des explications.
+		
+	\end{itemize}
+	
+	\textbf{Exemple d'utilisation :}
+	
+	Un étudiant qui prépare un examen en intelligence
+	artificielle peut demander à ChatGPT d'expliquer
+	le fonctionnement du réseau de neurones Transformer,
+	de résumer son cours et de générer des questions
+	pour tester ses connaissances.
+	
+	% ================= 2. TRAVAIL =================
+	
+	\subsection{Applications dans le travail}
+	
+	Dans le monde professionnel, les LLM contribuent
+	à améliorer la productivité et à simplifier plusieurs
+	tâches administratives, techniques et organisationnelles.
+	
+	Leurs principales applications dans le travail sont :
+	
+	\begin{itemize}[leftmargin=1cm]
+		
+		\item \textbf{Rédaction professionnelle :}
+		Ils peuvent rédiger des e-mails, des rapports,
+		des comptes rendus et des documents professionnels.
+		
+		\item \textbf{Analyse de documents :}
+		Ils peuvent aider à analyser de longs textes,
+		extraire des informations importantes et organiser
+		les données sous forme de résumés.
+		
+		\item \textbf{Programmation informatique :}
+		Ils peuvent proposer du code, expliquer des erreurs,
+		corriger des programmes et accompagner les développeurs
+		dans la résolution de problèmes.
+		
+		\item \textbf{Service client :}
+		Ils peuvent alimenter des assistants virtuels capables
+		de répondre automatiquement aux questions des clients.
+		
+		\item \textbf{Organisation du travail :}
+		Ils peuvent aider à préparer des plannings,
+		organiser des tâches et structurer des projets.
+		
+	\end{itemize}
+	
+	\textbf{Exemple d'utilisation :}
+	
+	Un employé peut utiliser un LLM pour rédiger rapidement
+	un e-mail professionnel, résumer une réunion à partir
+	de ses notes et préparer un rapport destiné à son équipe.
+	
+	% ================= 3. CREATION =================
+	
+	\subsection{Applications dans la création}
+	
+	Les LLM constituent également des outils intéressants
+	pour les activités créatives. Ils peuvent accompagner
+	les créateurs dans la production de nouvelles idées
+	et la réalisation de différents contenus.
+	
+	Voici quelques exemples d'applications :
+	
+	\begin{itemize}[leftmargin=1cm]
+		
+		\item \textbf{Création de contenu :}
+		Ils peuvent générer des articles, des publications
+		pour les réseaux sociaux, des descriptions de produits
+		et des scénarios.
+		
+		\item \textbf{Écriture créative :}
+		Ils peuvent aider à écrire des histoires, des dialogues,
+		des poèmes et des idées de romans.
+		
+		\item \textbf{Marketing et publicité :}
+		Ils peuvent proposer des slogans, des campagnes
+		publicitaires et des idées pour promouvoir
+		une marque ou un produit.
+		
+		\item \textbf{Développement d'idées :}
+		Ils peuvent suggérer des concepts originaux,
+		proposer différentes approches et accompagner
+		les créateurs dans leurs projets.
+		
+		\item \textbf{Conception et multimédia :}
+		Ils peuvent aider à préparer des descriptions
+		pour la génération d'images, des scripts vidéo
+		et des contenus multimédias.
+		
+	\end{itemize}
+	
+	\textbf{Exemple d'utilisation :}
+	
+	Un créateur de contenu peut demander à un LLM de proposer
+	des idées de vidéos, de rédiger un scénario et de préparer
+	une description adaptée à une publication sur les réseaux
+	sociaux.
+	
+	% ================= 4. VIE QUOTIDIENNE =================
+	
+	\subsection{Applications dans la vie quotidienne}
+	
+	Les LLM ne sont pas uniquement réservés aux étudiants
+	et aux professionnels. Ils peuvent également faciliter
+	plusieurs activités de la vie quotidienne en offrant
+	une assistance accessible et personnalisée.
+	
+	Parmi leurs utilisations courantes, on trouve :
+	
+	\begin{itemize}[leftmargin=1cm]
+		
+		\item \textbf{Recherche d'informations :}
+		Ils permettent d'obtenir rapidement des explications
+		et des réponses à différentes questions.
+		
+		\item \textbf{Organisation personnelle :}
+		Ils peuvent aider à organiser un emploi du temps,
+		préparer une liste de tâches et planifier des activités.
+		
+		\item \textbf{Cuisine :}
+		Ils peuvent proposer des recettes à partir des
+		ingrédients disponibles et expliquer les étapes
+		de préparation.
+		
+		\item \textbf{Voyage :}
+		Ils peuvent aider à préparer un itinéraire,
+		proposer des activités touristiques et organiser
+		un programme de visite.
+		
+		\item \textbf{Communication :}
+		Ils peuvent traduire des messages, corriger des textes
+		et aider à formuler des réponses adaptées
+		à différentes situations.
+		
+	\end{itemize}
+	
+	\textbf{Exemple d'utilisation :}
+	
+	Une personne qui souhaite organiser un voyage peut
+	demander à un LLM de préparer un programme touristique,
+	de proposer des activités selon son budget et de traduire
+	des expressions utiles dans la langue du pays visité.
+	
+	% ================= 5. TABLEAU RECAPITULATIF =================
+	
+	\subsection{Synthèse des principales applications}
+	
+	Le tableau suivant présente une synthèse des domaines
+	d'utilisation des Large Language Models et de leurs
+	exemples les plus représentatifs.
+	
+	\begin{table}[htbp]
+		\centering
+		
+		\renewcommand{\arraystretch}{1.5}
+		
+		\begin{tabular}{|p{3cm}|p{9cm}|}
+			
+			\hline
+			
+			\rowcolor{BleuPrincipal}
+			
+			\textcolor{white}{\textbf{Domaine}} &
+			\textcolor{white}{\textbf{Exemples d'utilisation}} \\
+			
+			\hline
+			
+			Études &
+			Résumé des cours, explication des concepts,
+			préparation aux examens. \\
+			
+			\hline
+			
+			Travail &
+			Rédaction d'e-mails, analyse de documents,
+			programmation et service client. \\
+			
+			\hline
+			
+			Création &
+			Rédaction d'articles, création de scénarios,
+			marketing et génération d'idées. \\
+			
+			\hline
+			
+			Vie quotidienne &
+			Organisation personnelle, traduction,
+			cuisine et planification de voyages. \\
+			
+			\hline
+			
+		\end{tabular}
+		
+		\caption{Principaux domaines d'application des LLM}
+		
+	\end{table}
+	
+	% ================= 6. CONCLUSION =================
+	
+	\subsection{Conclusion}
+	
+	Les Large Language Models offrent de nombreuses
+	possibilités d'utilisation dans différents aspects
+	de la vie moderne. Ils facilitent l'apprentissage,
+	améliorent l'efficacité au travail, stimulent
+	la créativité et simplifient les activités quotidiennes.
+	
+	Cependant, leurs résultats doivent être vérifiés,
+	car ils peuvent parfois produire des informations
+	incorrectes ou imprécises. Ils doivent donc être
+	considérés comme des outils d'assistance et non
+	comme des remplaçants du jugement humain.
+	
+	\section{Applications des Large Language Models}
+	
+	Les Large Language Models (LLM) occupent aujourd'hui
+	une place importante dans plusieurs domaines de la vie.
+	Grâce à leur capacité à comprendre et à générer du langage
+	naturel, ils permettent d'assister les utilisateurs dans
+	différentes tâches, notamment dans les études, le travail,
+	la création et la vie quotidienne.
+	
+	Ces modèles, tels que ChatGPT, Gemini et Claude, offrent
+	de nombreuses possibilités pour faciliter l'accès à
+	l'information, améliorer la productivité et stimuler
+	la créativité.
+	
+	% ================= 1. ETUDES =================
+	
+	\subsection{Applications dans les études}
+	
+	Les LLM représentent des outils utiles pour les étudiants
+	et les enseignants. Ils facilitent l'apprentissage,
+	expliquent des notions complexes et accompagnent les
+	utilisateurs dans leurs activités académiques.
+	
+	Parmi leurs principales utilisations dans le domaine
+	des études, on peut citer :
+	
+	\begin{itemize}[leftmargin=1cm]
+		
+		\item \textbf{Explication des cours :}
+		Les LLM peuvent expliquer des concepts difficiles
+		dans différentes matières, comme les mathématiques,
+		l'informatique, la physique ou les langues.
+		
+		\item \textbf{Résumé des documents :}
+		Ils peuvent résumer des cours, des articles
+		scientifiques et des documents volumineux afin
+		de faciliter la révision.
+		
+		\item \textbf{Aide à la rédaction :}
+		Ils peuvent aider les étudiants à organiser leurs
+		idées, structurer leurs rapports et améliorer
+		la qualité de leurs textes.
+		
+		\item \textbf{Apprentissage des langues :}
+		Ils permettent de pratiquer une langue étrangère,
+		corriger les erreurs grammaticales et proposer
+		des exercices adaptés.
+		
+		\item \textbf{Préparation aux examens :}
+		Ils peuvent générer des quiz, des questions
+		d'entraînement et des exercices avec des explications.
+		
+	\end{itemize}
+	
+	\textbf{Exemple d'utilisation :}
+	
+	Un étudiant qui prépare un examen en intelligence
+	artificielle peut demander à ChatGPT d'expliquer
+	le fonctionnement du réseau de neurones Transformer,
+	de résumer son cours et de générer des questions
+	pour tester ses connaissances.
+	
+	% ================= 2. TRAVAIL =================
+	
+	\subsection{Applications dans le travail}
+	
+	Dans le monde professionnel, les LLM contribuent
+	à améliorer la productivité et à simplifier plusieurs
+	tâches administratives, techniques et organisationnelles.
+	
+	Leurs principales applications dans le travail sont :
+	
+	\begin{itemize}[leftmargin=1cm]
+		
+		\item \textbf{Rédaction professionnelle :}
+		Ils peuvent rédiger des e-mails, des rapports,
+		des comptes rendus et des documents professionnels.
+		
+		\item \textbf{Analyse de documents :}
+		Ils peuvent aider à analyser de longs textes,
+		extraire des informations importantes et organiser
+		les données sous forme de résumés.
+		
+		\item \textbf{Programmation informatique :}
+		Ils peuvent proposer du code, expliquer des erreurs,
+		corriger des programmes et accompagner les développeurs
+		dans la résolution de problèmes.
+		
+		\item \textbf{Service client :}
+		Ils peuvent alimenter des assistants virtuels capables
+		de répondre automatiquement aux questions des clients.
+		
+		\item \textbf{Organisation du travail :}
+		Ils peuvent aider à préparer des plannings,
+		organiser des tâches et structurer des projets.
+		
+	\end{itemize}
+	
+	\textbf{Exemple d'utilisation :}
+	
+	Un employé peut utiliser un LLM pour rédiger rapidement
+	un e-mail professionnel, résumer une réunion à partir
+	de ses notes et préparer un rapport destiné à son équipe.
+	
+	% ================= 3. CREATION =================
+	
+	\subsection{Applications dans la création}
+	
+	Les LLM constituent également des outils intéressants
+	pour les activités créatives. Ils peuvent accompagner
+	les créateurs dans la production de nouvelles idées
+	et la réalisation de différents contenus.
+	
+	Voici quelques exemples d'applications :
+	
+	\begin{itemize}[leftmargin=1cm]
+		
+		\item \textbf{Création de contenu :}
+		Ils peuvent générer des articles, des publications
+		pour les réseaux sociaux, des descriptions de produits
+		et des scénarios.
+		
+		\item \textbf{Écriture créative :}
+		Ils peuvent aider à écrire des histoires, des dialogues,
+		des poèmes et des idées de romans.
+		
+		\item \textbf{Marketing et publicité :}
+		Ils peuvent proposer des slogans, des campagnes
+		publicitaires et des idées pour promouvoir
+		une marque ou un produit.
+		
+		\item \textbf{Développement d'idées :}
+		Ils peuvent suggérer des concepts originaux,
+		proposer différentes approches et accompagner
+		les créateurs dans leurs projets.
+		
+		\item \textbf{Conception et multimédia :}
+		Ils peuvent aider à préparer des descriptions
+		pour la génération d'images, des scripts vidéo
+		et des contenus multimédias.
+		
+	\end{itemize}
+	
+	\textbf{Exemple d'utilisation :}
+	
+	Un créateur de contenu peut demander à un LLM de proposer
+	des idées de vidéos, de rédiger un scénario et de préparer
+	une description adaptée à une publication sur les réseaux
+	sociaux.
+	
+	% ================= 4. VIE QUOTIDIENNE =================
+	
+	\subsection{Applications dans la vie quotidienne}
+	
+	Les LLM ne sont pas uniquement réservés aux étudiants
+	et aux professionnels. Ils peuvent également faciliter
+	plusieurs activités de la vie quotidienne en offrant
+	une assistance accessible et personnalisée.
+	
+	Parmi leurs utilisations courantes, on trouve :
+	
+	\begin{itemize}[leftmargin=1cm]
+		
+		\item \textbf{Recherche d'informations :}
+		Ils permettent d'obtenir rapidement des explications
+		et des réponses à différentes questions.
+		
+		\item \textbf{Organisation personnelle :}
+		Ils peuvent aider à organiser un emploi du temps,
+		préparer une liste de tâches et planifier des activités.
+		
+		\item \textbf{Cuisine :}
+		Ils peuvent proposer des recettes à partir des
+		ingrédients disponibles et expliquer les étapes
+		de préparation.
+		
+		\item \textbf{Voyage :}
+		Ils peuvent aider à préparer un itinéraire,
+		proposer des activités touristiques et organiser
+		un programme de visite.
+		
+		\item \textbf{Communication :}
+		Ils peuvent traduire des messages, corriger des textes
+		et aider à formuler des réponses adaptées
+		à différentes situations.
+		
+	\end{itemize}
+	
+	\textbf{Exemple d'utilisation :}
+	
+	Une personne qui souhaite organiser un voyage peut
+	demander à un LLM de préparer un programme touristique,
+	de proposer des activités selon son budget et de traduire
+	des expressions utiles dans la langue du pays visité.
+	
+	% ================= 5. TABLEAU RECAPITULATIF =================
+	
+	\subsection{Synthèse des principales applications}
+	
+	Le tableau suivant présente une synthèse des domaines
+	d'utilisation des Large Language Models et de leurs
+	exemples les plus représentatifs.
+	
+	\begin{table}[htbp]
+		\centering
+		
+		\renewcommand{\arraystretch}{1.5}
+		
+		\begin{tabular}{|p{3cm}|p{9cm}|}
+			
+			\hline
+			
+			\rowcolor{BleuPrincipal}
+			
+			\textcolor{white}{\textbf{Domaine}} &
+			\textcolor{white}{\textbf{Exemples d'utilisation}} \\
+			
+			\hline
+			
+			Études &
+			Résumé des cours, explication des concepts,
+			préparation aux examens. \\
+			
+			\hline
+			
+			Travail &
+			Rédaction d'e-mails, analyse de documents,
+			programmation et service client. \\
+			
+			\hline
+			
+			Création &
+			Rédaction d'articles, création de scénarios,
+			marketing et génération d'idées. \\
+			
+			\hline
+			
+			Vie quotidienne &
+			Organisation personnelle, traduction,
+			cuisine et planification de voyages. \\
+			
+			\hline
+			
+		\end{tabular}
+		
+		\caption{Principaux domaines d'application des LLM}
+		
+	\end{table}
+	
+	% ================= 6. CONCLUSION =================
+	
+	\subsection{Conclusion}
+	
+	Les Large Language Models offrent de nombreuses
+	possibilités d'utilisation dans différents aspects
+	de la vie moderne. Ils facilitent l'apprentissage,
+	améliorent l'efficacité au travail, stimulent
+	la créativité et simplifient les activités quotidiennes.
+	
+	Cependant, leurs résultats doivent être vérifiés,
+	car ils peuvent parfois produire des informations
+	incorrectes ou imprécises. Ils doivent donc être
+	considérés comme des outils d'assistance et non
+	comme des remplaçants du jugement humain.
+	\newpage 
+		\begin{center}
+		{\Large\bfseries\color{BleuPrincipal}
+			Chapitre 4: Evaluation et optimisation des performances des LLM}
+	\end{center}
+	\section*{Introduction générale}
+	
+	Les grands modèles de langage, désignés par l'expression anglaise
+	\textit{Large Language Models} (LLM), occupent une place importante
+	dans le développement de l'intelligence artificielle. Leur capacité
+	à traiter le langage naturel, à interpréter des instructions et à
+	produire des textes adaptés à différents contextes favorise leur
+	utilisation dans les études, la recherche et le travail. Ils peuvent
+	notamment aider à résumer un document, expliquer une notion,
+	rédiger un texte ou traiter une question technique.
+	
+	Toutefois, la fluidité d'une réponse ne garantit pas son exactitude.
+	Un modèle peut produire un texte bien organisé tout en présentant
+	une information incomplète ou incorrecte. Il peut aussi mal
+	interpréter une consigne, négliger une partie du contexte ou fournir
+	un contenu qui ne répond pas directement au besoin exprimé. Il est
+	donc nécessaire d'évaluer ses résultats à partir de critères précis,
+	plutôt que de se limiter à leur qualité rédactionnelle.
+	
+	L'évaluation porte notamment sur la précision, la pertinence,
+	la cohérence, la clarté et la fiabilité des réponses. Ces dimensions
+	sont complémentaires : une réponse peut être exacte mais difficile
+	à comprendre, claire mais incomplète, ou pertinente sans être
+	suffisamment vérifiée. Les critères retenus doivent ainsi dépendre
+	de la tâche étudiée et du public visé. Une démarche rigoureuse
+	définit les objectifs du test, utilise des consignes claires et
+	examine les résultats dans des conditions comparables.
+	
+	L'analyse permet également d'identifier les facteurs qui influencent
+	les performances, tels que la formulation de la question, le
+	contexte fourni et la qualité des données. Lorsque des insuffisances
+	sont repérées, plusieurs stratégies peuvent être envisagées :
+	améliorer les instructions, adapter le modèle à un domaine
+	particulier ou travailler sur les données utilisées. Ce chapitre
+	présente les critères d'évaluation, les méthodes de mesure et les
+	principales stratégies d'optimisation. Il montre que l'amélioration
+	des LLM repose sur une démarche continue associant analyse,
+	vérification et adaptation.
+	
+	\newpage
+	
+	\section{Les critères d'évaluation des LLM}
+	
+	L'évaluation d'un grand modèle de langage repose sur plusieurs
+	critères complémentaires. Aucun indicateur unique ne suffit à
+	décrire toutes les qualités d'une réponse : un texte peut être
+	bien rédigé, mais contenir une erreur ; il peut être exact,
+	mais difficile à comprendre. Il faut donc examiner plusieurs
+	dimensions et les adapter à l'objectif de l'utilisation.
+	
+	\subsection{La précision et la pertinence des réponses}
+	
+	La précision désigne le degré d'exactitude des informations
+	fournies. Une réponse précise respecte les faits connus, les
+	données du contexte et les contraintes de la question. Sa
+	vérification peut nécessiter une comparaison avec des documents
+	de référence ou des données validées.
+	
+	La pertinence correspond à l'adéquation entre la réponse et
+	la demande : le modèle doit traiter le sujet principal, respecter
+	les consignes et éviter les développements inutiles. Une réponse
+	peut être exacte tout en étant peu pertinente si elle ne répond
+	pas réellement à la question.
+	
+	\subsection{La cohérence et la clarté du contenu généré}
+	
+	La cohérence concerne l'organisation logique des informations.
+	Les idées doivent s'enchaîner sans contradiction et contribuer
+	au même objectif. La clarté désigne la facilité avec laquelle
+	le lecteur comprend le message. Elle dépend du vocabulaire,
+	de la construction des phrases et de l'organisation des paragraphes.
+	
+	Le niveau de langage doit être adapté au destinataire : une
+	explication destinée à un débutant doit définir les termes
+	techniques, tandis qu'un texte spécialisé peut employer un
+	vocabulaire plus précis.
+	
+	\subsection{La fiabilité et la qualité des informations}
+	
+	La fiabilité renvoie au degré de confiance que l'on peut accorder
+	aux informations produites. Certains LLM peuvent générer des
+	affirmations fausses ou inventer des références tout en adoptant
+	un ton assuré : ce phénomène est appelé \textit{hallucination}.
+	
+	Pour apprécier la fiabilité, il faut vérifier les affirmations
+	importantes à l'aide de sources reconnues, contrôler les chiffres
+	et les dates et repérer les passages insuffisamment justifiés.
+	Le modèle ne doit donc pas être considéré automatiquement comme
+	une source de vérité ; ses réponses nécessitent un examen
+	critique adapté au contexte.
+	
+	\newpage
+	
+	\section{Les méthodes d'évaluation des performances}
+	
+	Après avoir défini les critères de qualité, il faut disposer
+	de méthodes permettant de les examiner de manière organisée.
+	L'évaluation peut s'appuyer sur des tests standardisés, sur
+	l'analyse humaine ou sur des outils automatiques. Chaque
+	approche apporte des informations différentes ; leur combinaison
+	permet une appréciation plus équilibrée.
+	
+	\subsection{Les tests et les benchmarks}
+	
+	Un test consiste à soumettre au modèle une tâche afin d'observer
+	sa capacité à produire le résultat attendu. Les questions peuvent
+	porter sur la compréhension, le résumé, la traduction, le
+	raisonnement ou la résolution d'un problème.
+	
+	Les \textit{benchmarks} regroupent des tests organisés selon
+	des objectifs et des règles communes. Ils permettent de comparer
+	plusieurs modèles sur une même base et d'identifier leurs points
+	forts et leurs faiblesses. Cependant, un benchmark ne représente
+	pas toutes les situations réelles : il est utile de le compléter
+	par des exemples proches des usages visés.
+	
+	\subsection{L'évaluation humaine et automatique}
+	
+	L'évaluation humaine consiste à faire examiner les réponses
+	par une ou plusieurs personnes, qui jugent leur exactitude,
+	leur clarté et leur pertinence. Une grille commune peut préciser
+	les critères et les niveaux de notation afin de rendre les
+	appréciations plus régulières.
+	
+	L'évaluation automatique utilise des programmes et des
+	indicateurs pour analyser rapidement un grand nombre de réponses.
+	Elle assure une certaine régularité, mais un score ne traduit
+	pas toujours le sens réel d'un texte.
+	
+	Les deux approches sont donc complémentaires : l'une apporte
+	une appréciation contextualisée, l'autre facilite le traitement
+	systématique des résultats.
+	
+	\subsection{L'analyse des erreurs et des résultats}
+	
+	L'analyse des erreurs cherche à comprendre pourquoi un modèle
+	ne fournit pas le résultat attendu. Les difficultés peuvent
+	prendre la forme d'une erreur factuelle, d'une contradiction,
+	d'une mauvaise interprétation, d'une omission ou d'une réponse
+	hors sujet.
+	
+	Les classer par catégorie permet de repérer les problèmes
+	récurrents. Il faut aussi tenir compte de leur gravité : une
+	imprécision mineure n'a pas le même impact qu'une information
+	fausse dans un contexte exigeant une grande exactitude.
+	
+	Les résultats peuvent être présentés dans un tableau indiquant
+	la tâche, le critère, l'erreur et un commentaire. Les conclusions
+	doivent enfin rester proportionnelles au nombre et à la nature
+	des tests réalisés.
+	
+	
+	\section{Les stratégies d'optimisation des LLM}
+	
+	L'optimisation regroupe les méthodes qui cherchent à améliorer
+	les réponses d'un modèle ou à mieux l'adapter à une tâche.
+	Elle peut agir sur les instructions, sur le modèle lui-même
+	ou sur les données utilisées. Le choix d'une stratégie doit
+	partir du problème observé : une consigne mieux structurée
+	peut parfois suffire, sans modifier le modèle.
+	
+	\subsection{L'amélioration des prompts (Prompt Engineering)}
+	
+	Le \textit{Prompt Engineering} consiste à concevoir des
+	instructions claires pour guider le modèle. Le prompt précise
+	la tâche, le contexte, le format attendu et les contraintes
+	éventuelles.
+	
+	Une demande efficace indique l'action souhaitée, par exemple
+	expliquer, résumer ou comparer, et fournit les informations
+	nécessaires. Pour une tâche complexe, il est utile de séparer
+	le travail en étapes.
+	
+	L'amélioration repose sur des essais successifs : l'utilisateur
+	observe la réponse, repère les éléments manquants et ajuste
+	sa consigne. Cette méthode peut améliorer la pertinence,
+	mais ne garantit pas l'exactitude des informations.
+	
+	\subsection{L'ajustement des modèles (Fine-tuning)}
+	
+	Le \textit{Fine-tuning}, ou ajustement fin, consiste à poursuivre
+	l'entraînement d'un modèle préexistant avec des données
+	sélectionnées pour une tâche ou un domaine particulier.
+	Il permet notamment d'adapter le vocabulaire ou le format
+	des réponses à des besoins spécialisés.
+	
+	La qualité des données est essentielle : elles doivent être
+	pertinentes, variées et vérifiées. Il faut séparer les exemples
+	d'entraînement de ceux qui servent à l'évaluation afin de
+	vérifier les progrès sur des cas nouveaux.
+	
+	Cette méthode demande généralement davantage de ressources
+	techniques qu'une amélioration de prompt et doit être choisie
+	en fonction du besoin réel.
+	
+	\subsection{L'amélioration de la qualité des données d'entraînement}
+	
+	Les données influencent les régularités apprises par le modèle
+	et les réponses qu'il peut produire. Leur quantité ne garantit
+	pas leur qualité : des contenus peu fiables, répétitifs ou
+	déséquilibrés peuvent introduire des erreurs et renforcer
+	certains biais.
+	
+	L'amélioration commence par la sélection de sources pertinentes,
+	puis par le repérage des doublons, des erreurs de format et
+	des éléments incomplets. La diversité des exemples est également
+	importante pour éviter un apprentissage trop limité.
+	
+	Après toute modification, une nouvelle évaluation doit vérifier
+	que les résultats se sont réellement améliorés.
+	
+	
+	
+	\section{Validation et amélioration continue des performances des LLM}
+	
+	\subsection{La validation des résultats après l'optimisation}
+	
+	Après l'application des différentes stratégies d'optimisation, une étape de validation est indispensable afin de vérifier leur efficacité et de mesurer les améliorations obtenues. Cette phase consiste à comparer les performances du modèle avant et après l'optimisation, en utilisant les mêmes critères et des conditions de test similaires. Elle permet notamment d'évaluer l'évolution de la précision, de la cohérence, de la pertinence et de la qualité des réponses générées.
+	
+	La validation repose sur l'utilisation de jeux de données de test et de différents scénarios permettant d'examiner le comportement du modèle dans plusieurs situations. Les résultats obtenus sont ensuite analysés afin d'identifier les points forts et les éventuelles limites de l'optimisation. Il est également important de vérifier que les améliorations apportées à une fonctionnalité ne provoquent pas une diminution de la qualité dans d'autres domaines.
+	
+	Ainsi, cette étape permet de confirmer que les modifications réalisées apportent une réelle valeur ajoutée. Elle constitue une garantie essentielle avant le déploiement du modèle dans un environnement réel.
+	
+	\subsection{Le suivi des performances et la détection des anomalies}
+	
+	Le suivi des performances représente une opération continue qui permet de contrôler le comportement d'un LLM après sa mise en service. En effet, les performances d'un modèle peuvent évoluer en fonction des nouvelles données, des changements dans les demandes des utilisateurs et des conditions d'utilisation. Il est donc nécessaire de surveiller régulièrement plusieurs indicateurs, tels que la précision des réponses, le temps de génération, la stabilité et la consommation des ressources informatiques.
+	
+	Par ailleurs, la détection des anomalies joue un rôle important dans le maintien de la fiabilité du modèle. Elle consiste à identifier les comportements inhabituels, les réponses incohérentes, les erreurs répétitives ou les variations inattendues des performances. Ces anomalies peuvent révéler un problème lié aux données, au fonctionnement du modèle ou à son environnement d'exécution.
+	
+	Pour assurer un suivi efficace, des mécanismes de contrôle et des évaluations périodiques peuvent être mis en place. Les informations collectées facilitent l'identification rapide des problèmes et permettent de prendre les mesures correctives nécessaires. De cette manière, le suivi continu contribue à préserver la qualité, la disponibilité et la fiabilité des LLM sur le long terme.
+	
+	
+	\subsection{Les perspectives d'amélioration et les évolutions technologiques}
+	
+	Les Large Language Models connaissent une évolution rapide grâce aux progrès réalisés dans le domaine de l'intelligence artificielle. Les recherches actuelles visent principalement à améliorer leurs capacités de compréhension, leur précision, leur raisonnement et leur adaptation à différents contextes d'utilisation. Ces avancées ouvrent de nouvelles perspectives pour concevoir des modèles plus performants et plus fiables.
+	
+	Parmi les principales pistes d'amélioration figurent l'utilisation de données d'entraînement de meilleure qualité, le développement de nouvelles architectures, l'optimisation des mécanismes d'attention et l'intégration de techniques de récupération d'informations externes. Ces approches peuvent contribuer à réduire certaines erreurs, à enrichir les réponses générées et à améliorer l'exploitation des connaissances disponibles.
+	
+	En outre, les évolutions technologiques cherchent à rendre les modèles moins coûteux en ressources informatiques et plus rapides dans le traitement des requêtes. L'amélioration de la sécurité, la réduction des biais et le renforcement de la transparence constituent également des objectifs importants. À long terme, ces progrès devraient permettre de développer des LLM capables de répondre à des besoins de plus en plus variés, tout en garantissant un meilleur équilibre entre performance, fiabilité et efficacité.
+	\begin{center}
+		{\Large\bfseries\color{BleuPrincipal}
+		conclusion:}
+	\end{center}
+	
+	\section*{Conclusion générale}
+	
+	En conclusion, les grands modèles de langage, désignés par l'expression
+	anglaise \textit{Large Language Models} (LLM), représentent une avancée
+	importante du traitement automatique du langage naturel. Fondés principalement
+	sur l'architecture Transformer et entraînés sur de vastes corpus, ils apprennent
+	des régularités linguistiques et génèrent du texte en prédisant successivement
+	les unités les plus probables. Ce fonctionnement leur permet de traiter des
+	consignes, de produire et de transformer des contenus, de résumer des documents,
+	d'extraire des informations, de traduire des textes et de proposer du code.
+	
+	La diversité de ces capacités explique les nombreux domaines d'application des
+	LLM. Dans les études, ils peuvent aider à comprendre des notions, résumer des
+	cours et préparer des exercices. Dans le monde professionnel, ils facilitent
+	certaines tâches de rédaction, d'analyse documentaire, de programmation et de
+	communication. Ils peuvent aussi soutenir la création de contenus et certaines
+	activités de la vie quotidienne. Toutefois, la qualité de leurs réponses dépend
+	notamment de la formulation de la consigne, du contexte fourni et des données
+	utilisées. Des instructions précises et des informations pertinentes aident à
+	orienter le modèle, sans garantir à elles seules un résultat exact.
+	
+	Les possibilités offertes par ces outils doivent donc être accompagnées d'une
+	évaluation attentive. Une réponse fluide et convaincante n'est pas nécessairement
+	vraie : un LLM peut produire des hallucinations, reprendre des connaissances
+	dépassées, omettre des éléments importants ou commettre des erreurs de
+	raisonnement. Les limites liées à la longueur du contexte, les biais présents
+	dans les données, le manque de transparence et les questions de confidentialité
+	doivent également être pris en compte. L'utilisation de ces systèmes soulève
+	en outre des enjeux liés aux ressources de calcul et à leur coût énergétique.
+	Ces constats montrent que les LLM ne doivent pas être considérés comme des
+	sources automatiquement fiables ni comme des substituts au jugement humain.
+	
+	Pour apprécier leurs performances, il convient d'examiner plusieurs critères
+	complémentaires : la précision, la pertinence, la cohérence, la clarté et la
+	fiabilité. Les tests et les benchmarks facilitent la comparaison des modèles,
+	tandis que l'évaluation humaine, les indicateurs automatiques et l'analyse des
+	erreurs apportent des informations différentes sur leurs résultats. Le choix
+	des critères doit correspondre à la tâche, au public concerné et aux conséquences
+	possibles d'une erreur. L'analyse des réponses permet ensuite de repérer les
+	difficultés récurrentes, telles que les erreurs factuelles, les omissions, les
+	contradictions ou les réponses hors sujet.
+	
+	Lorsqu'une faiblesse est identifiée, plusieurs moyens d'amélioration peuvent
+	être envisagés. La formulation du prompt peut être précisée, le modèle peut être
+	ajusté à un domaine particulier ou les données d'entraînement peuvent être
+	sélectionnées, nettoyées et diversifiées. La stratégie retenue doit répondre
+	au problème observé, puis être évaluée à nouveau afin de vérifier les progrès.
+	En définitive, une utilisation efficace des LLM repose sur l'association de
+	leurs capacités à une vérification rigoureuse, à la protection des informations
+	et à une supervision humaine. Cette démarche permet de profiter de leurs apports
+	tout en tenant compte de leurs limites et en maintenant un usage réfléchi et
+	responsable.
+	\newpage
+	\begin{center}
+		{\Large\bfseries\color{BleuPrincipal} Bibliographie}
+	\end{center}
+	
+	\vspace{0.3cm}
+	
+	\setlist[enumerate]{leftmargin=0.9cm,itemsep=5pt,label={[\arabic*]}}
+	\small
+	
+	\section*{Fondements des LLM}
+	
+	\begin{enumerate}
+		\item Brown, T. et al. (2020). \textit{Language Models are Few-Shot
+			Learners}. Advances in Neural Information Processing Systems (NeurIPS).
+		\url{https://arxiv.org/abs/2005.14165}
+		\item Ouyang, L. et al. (2022). \textit{Training Language Models to
+			Follow Instructions with Human Feedback}. NeurIPS.
+		\url{https://arxiv.org/abs/2203.02155}
+		\item Vaswani, A. et al. (2017). \textit{Attention Is All You Need}.
+		NeurIPS. \url{https://arxiv.org/abs/1706.03762}
+		\item Wei, J. et al. (2022a). \textit{Chain-of-Thought Prompting
+			Elicits Reasoning in Large Language Models}. NeurIPS.
+		\url{https://arxiv.org/abs/2201.11903}
+		\item Wei, J. et al. (2022b). \textit{Emergent Abilities of Large
+			Language Models}. Transactions on Machine Learning Research.
+		\url{https://arxiv.org/abs/2206.07682}
+	\end{enumerate}
+	
+	\section*{Synthèses générales sur les LLM}
+	
+	\begin{enumerate}[resume]
+		\item Kumar, P. (2024). \textit{Large Language Models (LLMs): Survey,
+			Technical Frameworks, and Future Challenges}. Artificial Intelligence
+		Review, 57(10), 260. \url{https://doi.org/10.1007/s10462-024-10888-y}
+		\item Peykani, P., Ramezanlou, F., Tanasescu, C. et Ghanidel, S. (2025).
+		\textit{Large Language Models: A Structured Taxonomy and Review of
+			Challenges, Limitations, Solutions, and Future Directions}. Applied
+		Sciences, 15(14), 8103. \url{https://doi.org/10.3390/app15148103}
+		\item Shahab, O., El Kurdi, B., Shaukat, A., Nadkarni, G. et Soroush, A.
+		(2024). \textit{Large Language Models: A Primer and Gastroenterology
+			Applications}. Therapeutic Advances in Gastroenterology, 17.
+		\url{https://doi.org/10.1177/17562848241227031}
+		\item Zhao, W. X. et al. (2023). \textit{A Survey of Large Language
+			Models}. arXiv:2303.18223. \url{https://arxiv.org/abs/2303.18223}
+	\end{enumerate}
+	
+	\section*{Évaluation des performances}
+	
+	\begin{enumerate}[resume]
+		\item Liang, P. et al. (2022). \textit{Holistic Evaluation of Language
+			Models (HELM)}. arXiv:2211.09110. \url{https://arxiv.org/abs/2211.09110}
+		\item Srivastava, A. et al. (2022). \textit{Beyond the Imitation Game:
+			Quantifying and Extrapolating the Capabilities of Language Models
+			(BIG-bench)}. arXiv:2206.04615. \url{https://arxiv.org/abs/2206.04615}
+		\item Zheng, L. et al. (2023). \textit{Judging LLM-as-a-Judge with
+			MT-Bench and Chatbot Arena}. NeurIPS.
+		\url{https://arxiv.org/abs/2306.05685}
+	\end{enumerate}
+	
+	\section*{Limites, risques et fiabilité}
+	
+	\begin{enumerate}[resume]
+		\item Bender, E. M., Gebru, T., McMillan-Major, A. et Shmitchell, S.
+		(2021). \textit{On the Dangers of Stochastic Parrots: Can Language
+			Models Be Too Big?} Actes de la conférence ACM FAccT.
+		\url{https://doi.org/10.1145/3442188.3445922}
+		\item Ji, Z. et al. (2023). \textit{Survey of Hallucination in Natural
+			Language Generation}. ACM Computing Surveys, 55(12).
+		\url{https://doi.org/10.1145/3571730}
+		\item Lewis, P. et al. (2020). \textit{Retrieval-Augmented Generation
+			for Knowledge-Intensive NLP Tasks}. NeurIPS.
+		\url{https://arxiv.org/abs/2005.11401}
+		\item NIST (2024). \textit{Artificial Intelligence Risk Management
+			Framework: Generative Artificial Intelligence Profile} (NIST AI 600-1).
+		\url{https://doi.org/10.6028/NIST.AI.600-1}
+		\item Strubell, E., Ganesh, A. et McCallum, A. (2019). \textit{Energy
+			and Policy Considerations for Deep Learning in NLP}. Actes de l'ACL.
+		\url{https://arxiv.org/abs/1906.02243}
+	\end{enumerate}
+	
+	\section*{Applications et impacts}
+	
+	\begin{enumerate}[resume]
+		\item Doshi, A. R. et Hauser, O. P. (2024). \textit{Generative AI
+			Enhances Individual Creativity but Reduces the Collective Diversity of
+			Novel Content}. Science Advances, 10(28), eadn5290.
+		\url{https://doi.org/10.1126/sciadv.adn5290}
+		\item Noy, S. et Zhang, W. (2023). \textit{Experimental Evidence on the
+			Productivity Effects of Generative Artificial Intelligence}. Science,
+		381(6654), 187--192. \url{https://doi.org/10.1126/science.adh2586}
+		\item OCDE (2026). \textit{OECD Digital Economy and Society Outlook
+			2026}. Éditions OCDE.
+		\url{https://www.oecd.org/en/publications/oecd-digital-economy-and-society-outlook-2026_022ed474-en.html}
+		\item UNESCO (2023). \textit{Guidance for Generative AI in Education
+			and Research}.
+		\url{https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research}
+	\end{enumerate}
+	
+\end{document}
+
