@@ -75,179 +75,92 @@
 	\section*{Introduction}
 
 	Les grands modèles de langage (\textit{Large Language Models}, LLM)
-	se sont imposés en quelques années comme des outils capables de
-	rédiger, de résumer, de traduire, d'expliquer ou de produire du code
-	informatique. Cette polyvalence suscite un intérêt considérable dans
-	l'enseignement, la recherche et le monde professionnel. Elle donne
-	parfois l'impression que ces systèmes comprennent le langage à la
-	manière d'un être humain et qu'ils peuvent remplacer l'expertise
-	dans de nombreux domaines.
-
-	Cette impression doit cependant être nuancée. Un LLM fonctionne en
-	prédisant, à partir du contexte, la suite de texte la plus probable.
+	se sont imposés comme des outils capables de rédiger, de résumer,
+	de traduire, d'expliquer ou de produire du code informatique. Leur
+	polyvalence donne parfois l'impression qu'ils comprennent le langage
+	à la manière d'un être humain. Pourtant, un LLM fonctionne en
+	prédisant la suite de texte la plus probable à partir du contexte.
 	Ce principe explique à la fois ses performances remarquables et ses
-	faiblesses : le modèle peut produire un texte fluide et convaincant
-	sans que son contenu soit exact, complet ou impartial. Connaître les
-	capacités réelles d'un LLM ne suffit donc pas ; il est tout aussi
-	important d'en identifier les limites afin de l'utiliser de manière
-	éclairée.
+	faiblesses : il peut produire un texte fluide et convaincant sans
+	que son contenu soit exact ou impartial.
 
 	Ce chapitre présente d'abord les principales capacités des LLM et
-	les facteurs qui les expliquent. Il analyse ensuite leurs limites
-	techniques, puis leurs limites éthiques, sociales et
-	environnementales. Il se termine par une synthèse et par des
+	leurs origines, puis analyse leurs limites techniques, éthiques et
+	environnementales, avant de proposer une synthèse et des
 	recommandations pour un usage responsable.
 
 	\newpage
 
 	\section{Les capacités des LLM}
 
-	Les capacités des LLM ne résultent pas d'une programmation tâche par
-	tâche. Elles découlent d'un même mécanisme général, appliqué à des
-	volumes de données très importants. C'est ce qui permet à un seul
-	modèle de traiter des demandes très différentes.
+	\subsection{La compréhension et la génération du langage}
 
-	\subsection{La compréhension et la génération du langage naturel}
-
-	La première capacité des LLM concerne le traitement du langage
-	naturel. Un modèle peut interpréter une consigne formulée librement,
-	identifier l'intention de l'utilisateur et produire une réponse
-	adaptée au ton, au niveau de langue et au format demandés. Il peut
-	ainsi rédiger un courriel formel, reformuler un paragraphe complexe
-	en termes simples ou résumer un long document en quelques points
-	essentiels.
-
-	Cette capacité s'étend à de nombreuses langues. Les LLM peuvent
-	traduire un texte, adapter un contenu à un autre public ou répondre
-	dans la langue de l'utilisateur. La qualité obtenue reste toutefois
-	plus élevée pour les langues fortement représentées dans les données
-	d'entraînement, comme l'anglais, que pour les langues moins dotées
-	en ressources numériques.
+	Un LLM peut interpréter une consigne formulée librement, identifier
+	l'intention de l'utilisateur et produire une réponse adaptée au ton,
+	au niveau de langue et au format demandés. Cette capacité s'étend à de nombreuses langues, avec une
+	qualité toutefois plus élevée pour les langues fortement représentées
+	dans les données d'entraînement.
 
 	\subsection{L'apprentissage en contexte et la polyvalence}
 
-	Une propriété importante des LLM est l'apprentissage en contexte
-	(\textit{in-context learning}). Il suffit souvent de fournir quelques
-	exemples dans la consigne pour que le modèle reproduise le format ou
-	le raisonnement attendu, sans modification de ses paramètres. Brown
-	et al. (2020) ont montré, avec le modèle GPT-3, qu'un modèle de grande
-	taille pouvait accomplir de nombreuses tâches à partir de quelques
-	exemples seulement (\textit{few-shot learning}).
-
-	Cette propriété rend les LLM particulièrement polyvalents. Un même
-	modèle peut successivement classer des avis clients, extraire des
-	informations d'un texte, générer un questionnaire ou proposer un plan
-	de rapport. Pour l'utilisateur, la qualité du résultat dépend alors
-	largement de la précision de la consigne, ce qui explique
-	l'importance croissante du \textit{prompt engineering}.
+	Il suffit souvent de fournir quelques exemples dans la consigne pour
+	que le modèle reproduise le format ou le raisonnement attendu, sans
+	modification de ses paramètres : c'est l'apprentissage en contexte
+	(\textit{in-context learning}). Un même modèle peut donc classer des
+	avis, extraire des informations, générer un questionnaire ou proposer
+	un plan de rapport. La qualité du résultat dépend alors fortement de
+	la précision de la consigne, d'où l'importance du
+	\textit{prompt engineering}.
 
 	\subsection{Le raisonnement, la programmation et la multimodalité}
 
-	Les LLM récents sont capables de décomposer un problème en étapes
-	successives. Wei et al. (2022a) ont montré qu'inviter le modèle à
-	détailler son raisonnement (\textit{chain-of-thought}) améliore
-	nettement ses résultats sur des problèmes arithmétiques et logiques.
-	Cette capacité est utile pour expliquer une démarche, structurer une
-	argumentation ou résoudre un exercice guidé.
+	Les LLM récents savent décomposer un problème en étapes successives,
+	ce qui améliore leurs résultats sur des exercices logiques ou
+	arithmétiques simples. En informatique, ils peuvent générer, expliquer
+	ou corriger du code. Enfin, de nombreux modèles sont devenus
+	multimodaux : ils analysent des images, des tableaux ou des documents
+	PDF.
 
-	Dans le domaine informatique, les LLM peuvent générer du code,
-	expliquer un programme existant, proposer des corrections ou
-	traduire un algorithme d'un langage à un autre. Ils sont désormais
-	intégrés à de nombreux environnements de développement.
+	\subsection{L'origine de ces capacités}
 
-	Enfin, de nombreux modèles sont devenus multimodaux : ils peuvent
-	analyser une image, lire un tableau, interpréter un graphique ou
-	extraire le contenu d'un document au format PDF. Le langage reste
-	cependant le point d'entrée et de sortie principal de ces systèmes.
-
-	\subsection{Les facteurs à l'origine de ces capacités}
-
-	Plusieurs facteurs expliquent ces performances :
-
-	\begin{itemize}[leftmargin=1cm,itemsep=4pt]
-		\item \textbf{L'échelle des données et des modèles} : l'entraînement
-		sur de très grands corpus de textes et l'augmentation du nombre de
-		paramètres améliorent la qualité des résultats.
-		\item \textbf{L'architecture Transformer} : le mécanisme d'attention
-		permet de relier chaque élément du texte à l'ensemble de son
-		contexte (Vaswani et al., 2017).
-		\item \textbf{L'ajustement par retour humain} : l'apprentissage par
-		renforcement à partir de préférences humaines (RLHF) rend les
-		réponses plus utiles et mieux alignées sur les consignes
-		(Ouyang et al., 2022).
-	\end{itemize}
-
-	Certaines capacités semblent par ailleurs apparaître seulement à
-	partir d'une certaine taille de modèle. Ces capacités dites
-	« émergentes » font l'objet de débats, mais elles illustrent le
-	lien étroit entre échelle et performances (Wei et al., 2022b).
+	Ces performances reposent sur trois facteurs principaux :
+	\textbf{l'échelle} des données et du nombre de paramètres,
+	\textbf{l'architecture Transformer}, dont le mécanisme d'attention
+	relie chaque mot à son contexte, et \textbf{l'ajustement par retour
+	humain} (RLHF), qui rend les réponses plus utiles et mieux alignées
+	sur les consignes.
 
 	\newpage
 
 	\section{Les limites techniques des LLM}
 
-	Les capacités présentées précédemment ne doivent pas masquer des
-	limites importantes. La plupart d'entre elles découlent directement
-	du principe de fonctionnement des LLM : le modèle génère un texte
-	statistiquement plausible, sans mécanisme intégré de vérification
-	des faits.
-
 	\subsection{Les hallucinations}
 
-	On appelle hallucination la production d'un contenu présenté comme
-	vrai alors qu'il est faux, invérifiable ou sans lien avec les sources
-	fournies (Ji et al., 2023). Un LLM peut ainsi inventer une date, un
-	chiffre, une citation ou une référence bibliographique complète, avec
-	des auteurs et un titre crédibles.
+	Une hallucination est un contenu présenté comme vrai alors qu'il est
+	faux ou invérifiable. Un LLM peut inventer une date, un chiffre ou une
+	référence bibliographique complète, avec des auteurs crédibles. Le
+	risque est accentué par le ton assuré des réponses, qui rend difficile
+	la distinction entre information fiable et information inventée.
+	Par exemple, à qui demande des sources sur un sujet précis, le
+	modèle peut proposer des articles dont le titre et les auteurs
+	semblent réels, mais qui n'ont jamais été publiés.
 
-	Le risque est accentué par le style des réponses : le modèle s'exprime
-	généralement avec assurance, qu'il ait raison ou non. Pour
-	l'utilisateur, il devient alors difficile de distinguer une
-	information fiable d'une information inventée. C'est pourquoi les
-	contenus factuels importants doivent toujours être vérifiés dans des
-	sources reconnues.
+	\subsection{Des connaissances figées}
 
-	\subsection{Des connaissances figées et dépendantes des données}
+	Les connaissances d'un LLM s'arrêtent à la date de fin de ses données
+	d'entraînement. Sans accès à des outils de recherche, il ignore les
+	événements récents et peut présenter comme actuelle une information
+	devenue obsolète. Les erreurs et les lacunes des données se retrouvent
+	également dans ses réponses.
 
-	Les connaissances d'un LLM proviennent de ses données d'entraînement,
-	qui s'arrêtent à une date donnée, appelée date de coupure. Sans accès
-	à des outils de recherche, le modèle ignore les événements récents,
-	les nouvelles réglementations ou les dernières versions d'un logiciel.
-	Il peut même présenter comme actuelle une information devenue
-	obsolète.
+	\subsection{Les limites du raisonnement et du contexte}
 
-	La qualité des réponses dépend en outre de la qualité des données.
-	Les erreurs, les lacunes et les déséquilibres présents dans les
-	corpus d'entraînement se retrouvent dans le comportement du modèle.
-	Des techniques comme la génération augmentée par récupération
-	(\textit{Retrieval-Augmented Generation}) permettent de compléter le
-	modèle avec des documents externes à jour, sans toutefois supprimer
-	entièrement le risque d'erreur (Lewis et al., 2020).
-
-	\subsection{Les limites du raisonnement et du calcul}
-
-	Malgré leurs progrès, les LLM restent fragiles face aux calculs longs,
-	aux problèmes logiques comportant de nombreuses étapes ou aux
-	questions formulées de manière inhabituelle. Une légère modification
-	de l'énoncé peut suffire à produire une réponse différente. Le modèle
-	peut aussi donner un résultat correct accompagné d'une justification
-	erronée, ou l'inverse.
-
-	Ces erreurs s'expliquent par le fait que le modèle ne manipule pas
-	des règles mathématiques ou logiques explicites : il reproduit des
-	schémas observés dans ses données. Pour les tâches exigeant une
-	exactitude stricte, il est préférable de recourir à des outils
-	spécialisés, comme une calculatrice ou un programme.
-
-	\subsection{Une fenêtre de contexte limitée}
-
-	Un LLM ne peut traiter qu'une quantité limitée de texte à la fois,
-	appelée fenêtre de contexte. Au-delà de cette limite, une partie du
-	document ou de la conversation n'est plus prise en compte. Même à
-	l'intérieur de la fenêtre, l'exploitation des informations n'est pas
-	uniforme : Liu et al. (2024) ont montré que les modèles utilisent
-	moins bien les informations placées au milieu d'un long contexte que
-	celles situées au début ou à la fin.
+	Les LLM restent fragiles face aux calculs longs et aux raisonnements
+	comportant de nombreuses étapes : une légère reformulation de l'énoncé
+	peut changer la réponse. Ils ne peuvent en outre traiter qu'une
+	quantité limitée de texte à la fois (la fenêtre de contexte), et
+	exploitent moins bien les informations placées au milieu d'un long
+	document.
 
 	\newpage
 
@@ -260,166 +173,82 @@
 	\subsection{Les biais}
 
 	Les LLM apprennent à partir de textes produits par des humains et
-	reproduisent donc les stéréotypes et les déséquilibres qui y sont
-	présents : représentations genrées de certains métiers, préjugés
-	culturels ou domination de certaines langues et de certains points
-	de vue. Bender et al. (2021) soulignent que la taille des corpus ne
-	garantit pas leur diversité et peut au contraire amplifier les
-	visions dominantes.
+	reproduisent donc les stéréotypes qui y sont présents :
+	représentations genrées de certains métiers, préjugés culturels ou
+	domination de certaines langues et de certains points de vue. Ces
+	biais peuvent avoir des conséquences concrètes lorsque les modèles
+	servent à trier des candidatures ou à produire des contenus éducatifs.
 
-	Ces biais peuvent avoir des conséquences concrètes lorsque les LLM
-	sont utilisés pour trier des candidatures, résumer des opinions ou
-	produire des contenus éducatifs. Leur réduction nécessite un travail
-	sur les données, des évaluations régulières et une vigilance humaine.
-
-	\subsection{La confidentialité et la sécurité des données}
+	\subsection{La confidentialité des données}
 
 	Les informations saisies dans un outil conversationnel peuvent être
-	stockées et, selon les conditions d'utilisation, servir à améliorer
-	le service. Partager des données personnelles, des documents
-	internes ou des informations confidentielles présente donc un risque
-	réel. Carlini et al. (2021) ont par ailleurs montré qu'il est possible
-	d'extraire d'un modèle certains passages de ses données
-	d'entraînement, y compris des informations personnelles.
+	conservées et, selon les conditions d'utilisation, servir à améliorer
+	le service. Partager des données personnelles, des documents internes
+	ou des informations confidentielles présente donc un risque réel.
+	En Europe, ces enjeux sont encadrés par le Règlement général sur la
+	protection des données (RGPD).
 
-	Dans le contexte européen, ces enjeux rejoignent les exigences du
-	Règlement général sur la protection des données (RGPD), qui encadre
-	la collecte et le traitement des données à caractère personnel.
-
-	\subsection{Le coût énergétique et environnemental}
+	\subsection{Le coût énergétique}
 
 	L'entraînement d'un LLM mobilise d'importantes ressources de calcul
-	pendant de longues périodes, ce qui entraîne une consommation
-	d'énergie et des émissions de carbone significatives (Strubell et
-	al., 2019). L'utilisation quotidienne par des millions de personnes
-	représente également un coût non négligeable. Ces considérations
-	encouragent la recherche de modèles plus efficaces et un usage
-	proportionné aux besoins réels.
+	pendant de longues périodes, et son utilisation quotidienne par des
+	millions de personnes représente également un coût non négligeable.
+	Ces considérations encouragent la recherche de modèles plus efficaces
+	et un usage proportionné aux besoins réels.
 
-	\subsection{L'absence de compréhension réelle et le manque de transparence}
+	\subsection{L'absence de compréhension et de transparence}
 
-	Un LLM ne possède ni conscience, ni intention, ni expérience du monde.
-	Il manipule des représentations statistiques du langage, ce qui
-	l'empêche de garantir la vérité de ce qu'il affirme. Bender et al.
-	(2021) décrivent ces systèmes comme des « perroquets stochastiques », capables d'assembler des formes linguistiques sans accès à leur
-	signification.
-
-	À cela s'ajoute un manque de transparence : il est difficile
-	d'expliquer pourquoi un modèle a produit une réponse plutôt qu'une
-	autre. Cette opacité complique l'attribution des responsabilités
-	en cas d'erreur, notamment dans les domaines sensibles comme la
-	santé, le droit ou l'éducation.
+	Un LLM ne possède ni conscience, ni intention, ni expérience du monde :
+	il manipule des représentations statistiques du langage. De plus, il
+	est difficile d'expliquer pourquoi il produit une réponse plutôt
+	qu'une autre, ce qui complique l'attribution des responsabilités en
+	cas d'erreur, notamment dans la santé, le droit ou l'éducation.
 
 	\newpage
 
-	\section{Synthèse et bonnes pratiques d'utilisation}
-
-	\subsection{Tableau récapitulatif}
-
-	Le tableau suivant met en regard les principales capacités des LLM
-	et les limites qui leur sont associées.
+	\section{Synthèse et bonnes pratiques}
 
 	\begin{center}
-		\renewcommand{\arraystretch}{1.5}
+		\renewcommand{\arraystretch}{1.4}
 		\begin{tabular}{|p{6.2cm}|p{6.2cm}|}
 			\hline
 			\textbf{\color{BleuPrincipal}Capacités} &
 			\textbf{\color{BleuPrincipal}Limites associées} \\
 			\hline
-			Génération de textes fluides et adaptés au contexte &
+			Textes fluides et adaptés au contexte &
 			Hallucinations présentées avec assurance \\
 			\hline
-			Accès à un large éventail de connaissances &
-			Connaissances figées à la date de coupure \\
+			Large éventail de connaissances &
+			Connaissances figées \\
 			\hline
 			Polyvalence et apprentissage en contexte &
-			Forte dépendance à la formulation de la consigne \\
+			Dépendance à la formulation de la consigne \\
 			\hline
-			Raisonnement guidé étape par étape &
-			Erreurs sur les calculs et les raisonnements longs \\
+			Raisonnement guidé et programmation &
+			Erreurs sur les calculs et raisonnements longs \\
 			\hline
-			Traitement de documents et multimodalité &
-			Fenêtre de contexte limitée \\
-			\hline
-			Traitement de nombreuses langues &
-			Biais culturels et langues sous-représentées \\
-			\hline
-			Assistance rapide et accessible &
-			Risques pour la confidentialité et coût énergétique \\
+			Multilinguisme et multimodalité &
+			Biais et fenêtre de contexte limitée \\
 			\hline
 		\end{tabular}
 	\end{center}
 
-	\subsection{Recommandations pour un usage responsable}
-
-	Les limites identifiées ne remettent pas en cause l'intérêt des LLM,
-	mais elles imposent une utilisation réfléchie. Plusieurs règles
-	simples permettent d'en tirer le meilleur parti :
-
-	\begin{enumerate}[leftmargin=1cm,itemsep=4pt]
-		\item \textbf{Vérifier} systématiquement les faits, les chiffres et
-		les références dans des sources fiables.
-		\item \textbf{Formuler des consignes précises}, en indiquant le
-		contexte, le rôle attendu, les contraintes et le format souhaité.
-		\item \textbf{Protéger les données} en évitant de saisir des
-		informations personnelles ou confidentielles.
-		\item \textbf{Utiliser des outils adaptés} pour les tâches exigeant
-		une exactitude stricte, comme les calculs.
-		\item \textbf{Conserver un esprit critique} et considérer le LLM
-		comme un assistant, et non comme une source d'autorité.
-	\end{enumerate}
+	Pour un usage responsable, il convient de \textbf{vérifier} les faits
+	importants dans des sources fiables, de \textbf{formuler des consignes
+	précises} (contexte, rôle, contraintes), de \textbf{ne jamais partager}
+	de données sensibles et de \textbf{conserver un esprit critique} :
+	le LLM est un assistant, non une source d'autorité.
 
 	\section*{Conclusion}
 
-	Les grands modèles de langage disposent de capacités remarquables :
-	ils comprennent des consignes variées, produisent des textes de
-	qualité, s'adaptent à de nombreuses tâches et assistent l'utilisateur
-	dans des domaines aussi divers que la rédaction, l'apprentissage ou
-	la programmation. Ces performances reposent sur l'échelle des
-	données, l'architecture Transformer et l'ajustement par retour
-	humain.
-
-	Ces mêmes mécanismes expliquent toutefois leurs limites. Parce qu'ils
-	génèrent un texte probable plutôt qu'un texte vérifié, les LLM peuvent
-	halluciner, reproduire des biais, ignorer les informations récentes
-	ou commettre des erreurs de raisonnement. Leur usage soulève en outre
-	des questions de confidentialité, de transparence et d'impact
-	environnemental.
-
-	Les LLM doivent donc être considérés comme des outils d'assistance
-	puissants mais faillibles. Leur valeur dépend largement de la manière
-	dont ils sont utilisés : une consigne précise, une vérification
-	systématique et un regard critique restent indispensables. Ces
-	exigences rejoignent directement la question de l'évaluation des
+	Les LLM disposent de capacités remarquables pour comprendre et produire
+	du langage, s'adapter à de nombreuses tâches et assister l'utilisateur
+	dans des domaines variés. Ces mêmes mécanismes expliquent toutefois
+	leurs limites : parce qu'ils génèrent un texte probable plutôt qu'un
+	texte vérifié, ils peuvent halluciner, reproduire des biais ou commettre
+	des erreurs de raisonnement. Ce sont donc des outils puissants mais
+	faillibles, dont la valeur dépend de la rigueur de leur utilisation.
+	Cette exigence rejoint directement la question de l'évaluation des
 	performances, traitée dans le chapitre suivant.
-
-	\section*{Références du chapitre}
-
-	\begin{enumerate}[leftmargin=1cm,itemsep=3pt,label={[\arabic*]}]
-		\small
-		\item Bender, E. M., Gebru, T., McMillan-Major, A. et Shmitchell, S.
-		(2021). \textit{On the Dangers of Stochastic Parrots: Can Language
-			Models Be Too Big?} Actes de la conférence FAccT 2021.
-		\item Brown, T. et al. (2020). \textit{Language Models are Few-Shot
-			Learners}. Advances in Neural Information Processing Systems (NeurIPS).
-		\item Carlini, N. et al. (2021). \textit{Extracting Training Data from
-			Large Language Models}. USENIX Security Symposium.
-		\item Ji, Z. et al. (2023). \textit{Survey of Hallucination in Natural
-			Language Generation}. ACM Computing Surveys.
-		\item Lewis, P. et al. (2020). \textit{Retrieval-Augmented Generation
-			for Knowledge-Intensive NLP Tasks}. NeurIPS.
-		\item Liu, N. F. et al. (2024). \textit{Lost in the Middle: How
-			Language Models Use Long Contexts}. Transactions of the ACL.
-		\item Ouyang, L. et al. (2022). \textit{Training Language Models to
-			Follow Instructions with Human Feedback}. NeurIPS.
-		\item Strubell, E., Ganesh, A. et McCallum, A. (2019). \textit{Energy
-			and Policy Considerations for Deep Learning in NLP}. Actes de l'ACL.
-		\item Vaswani, A. et al. (2017). \textit{Attention Is All You Need}.
-		NeurIPS.
-		\item Wei, J. et al. (2022a). \textit{Chain-of-Thought Prompting Elicits
-			Reasoning in Large Language Models}. NeurIPS.
-		\item Wei, J. et al. (2022b). \textit{Emergent Abilities of Large
-			Language Models}. Transactions on Machine Learning Research.
-	\end{enumerate}
 
 \end{document}
